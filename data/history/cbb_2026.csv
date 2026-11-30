@@ -459,41 +459,17 @@ date,id,home,away,hs,as,neutral,type,hid,aid,hfg,afg
 2026-11-25,401929406,South Dakota Coyotes,Arkansas-Pine Bluff Golden Lions,86,50,0,2,233,2029,54.4,37.3
 2026-11-26,401906807,Purdue Boilermakers,Oklahoma Sooners,63,70,1,2,2509,201,43.5,45.6
 2026-11-26,401906869,Texas Longhorns,Georgetown Hoyas,92,83,1,2,251,46,53.4,42.6
-2026-11-26,401909568,UConn Huskies,Duke Blue Devils,63,77,1,2,41,150,31.3,52.2
-2026-11-26,401911028,Wisconsin Badgers,Northeastern Huskies,91,54,0,2,275,111,49.3,35.0
-2026-11-26,401911522,UC Davis Aggies,Omaha Mavericks,80,78,1,2,302,2437,37.7,36.8
 2026-11-26,401912231,UTSA Roadrunners,Army Black Knights,61,79,0,2,2636,349,39.1,54.5
-2026-11-26,401917182,Penn State Nittany Lions,Memphis Tigers,70,83,1,2,213,235,35.6,51.6
-2026-11-26,401917544,Jacksonville State Gamecocks,Pacific Tigers,83,76,1,2,55,279,50.9,46.4
-2026-11-26,401917545,Loyola Marymount Lions,Eastern Washington Eagles,81,72,0,2,2351,331,52.7,42.9
 2026-11-26,401917547,Saint Mary's Gaels,UCLA Bruins,85,70,1,2,2608,26,57.4,42.9
-2026-11-26,401918960,NC State Wolfpack,Norfolk State Spartans,80,49,0,2,152,2450,49.2,30.8
-2026-11-26,401918971,Utah State Aggies,SMU Mustangs,93,59,1,2,328,2567,56.9,36.4
-2026-11-26,401920076,George Mason Patriots,Longwood Lancers,93,58,0,2,2244,2344,48.4,37.9
-2026-11-26,401920138,Pepperdine Waves,Cal State Bakersfield Roadrunners,70,68,0,2,2492,2934,47.4,40.0
 2026-11-26,401920528,San Diego State Aztecs,Maryland Terrapins,75,71,1,2,21,120,44.0,35.0
 2026-11-26,401920529,Iowa State Cyclones,Tennessee Volunteers,64,75,1,2,66,2633,30.6,45.5
 2026-11-26,401920537,Michigan Wolverines,Miami Hurricanes,70,97,1,2,130,2390,36.9,56.3
 2026-11-26,401920538,Creighton Bluejays,TCU Horned Frogs,95,87,1,2,156,2628,55.0,50.8
-2026-11-26,401920550,UTEP Miners,Eastern Michigan Eagles,72,54,1,2,2638,2199,67.6,47.7
-2026-11-26,401920847,UNC Wilmington Seahawks,St. Thomas Tommies,86,77,0,2,350,2900,41.5,36.8
-2026-11-26,401920916,SIU Edwardsville Cougars,Northern Illinois Huskies,65,68,0,2,2565,2459,37.7,37.1
-2026-11-26,401921108,Northern Kentucky Norse,Bellarmine Knights,52,66,0,2,94,91,36.5,47.8
-2026-11-26,401921170,Cleveland State Vikings,Case Western Reserve Spartans,76,46,0,2,325,2963,48.4,22.2
-2026-11-26,401921671,Colorado Buffaloes,Grand Canyon Lopes,73,79,1,2,38,2253,36.8,45.5
-2026-11-26,401921672,Saint Louis Billikens,Stanford Cardinal,66,64,1,2,139,24,45.3,35.5
 2026-11-26,401921673,Utah State Aggies,USC Trojans,78,74,1,2,328,30,45.2,47.6
 2026-11-26,401921674,South Carolina Gamecocks,Arizona State Sun Devils,80,73,1,2,2579,9,49.0,46.4
-2026-11-26,401921713,VCU Rams,Washington Huskies,80,78,1,2,2670,264,50.0,50.0
-2026-11-26,401921714,Colorado State Rams,Clemson Tigers,77,75,1,2,36,228,51.1,43.4
-2026-11-26,401922285,The Citadel Bulldogs,South Carolina Upstate Spartans,72,54,0,2,2643,2908,43.4,38.2
-2026-11-26,401924897,New Mexico Lobos,Mississippi Valley State Delta Devils,100,77,0,2,167,2400,58.2,50.9
 2026-11-26,401925757,Michigan State Spartans,Arkansas Razorbacks,70,67,1,2,127,8,54.0,39.7
-2026-11-26,401925880,Montana State Bobcats,Northwest Indian RedHawks,110,43,0,2,147,3218,52.1,29.3
-2026-11-26,401929005,Hawai'i Rainbow Warriors,Incarnate Word Cardinals,83,81,0,2,62,2916,43.3,46.2
 2026-11-26,401929281,Cincinnati Bearcats,Georgia Bulldogs,83,81,1,2,2132,61,44.6,42.2
 2026-11-26,401929282,UCF Knights,Boston College Eagles,73,75,1,2,2116,103,39.0,37.0
-2026-11-26,401929287,Mississippi State Bulldogs,Wake Forest Demon Deacons,71,78,1,2,344,154,46.2,41.4
 2026-11-27,401902282,Butler Bulldogs,Bellarmine Knights,92,56,0,2,2086,91,57.4,36.5
 2026-11-27,401909506,Pittsburgh Panthers,DePaul Blue Demons,71,64,1,2,221,305,45.5,34.5
 2026-11-27,401909789,Kansas Jayhawks,Villanova Wildcats,65,50,0,2,2305,222,35.1,29.5
@@ -620,16 +596,66 @@ date,id,home,away,hs,as,neutral,type,hid,aid,hfg,afg
 2026-11-28,401929289,Mississippi State Bulldogs,Penn State Nittany Lions,63,68,1,2,344,213,32.8,38.9
 2026-11-28,401929381,Little Rock Trojans,Lane College Dragons,88,58,0,2,2031,6371,46.4,38.3
 2026-11-28,401929413,South Dakota State Jackrabbits,South Alabama Jaguars,72,82,1,2,2571,6,42.9,53.3
+2026-11-29,401911189,Dayton Flyers,Memphis Tigers,78,70,1,2,2168,235,43.9,44.4
+2026-11-29,401911255,Saint Louis Billikens,South Florida Bulls,84,87,1,2,139,58,46.6,50.8
 2026-11-29,401911381,Charleston Southern Buccaneers,Morehead State Eagles,88,86,1,2,2127,2413,49.2,52.4
+2026-11-29,401912215,American University Eagles,Hampton Pirates,78,61,0,2,44,2261,56.5,43.1
 2026-11-29,401912232,Army Black Knights,Rider Broncs,65,64,0,2,349,2520,45.1,40.8
 2026-11-29,401916308,Minnesota Golden Gophers,California Golden Bears,54,66,1,2,135,25,38.5,44.8
+2026-11-29,401916320,Ohio State Buckeyes,Lipscomb Bisons,93,71,0,2,194,288,45.8,42.2
 2026-11-29,401917550,Santa Clara Broncos,Utah Tech Trailblazers,79,52,0,2,2541,3101,43.5,30.3
 2026-11-29,401917551,UC San Diego Tritons,Loyola Marymount Lions,84,77,0,2,28,2351,47.6,37.0
+2026-11-29,401917552,Stanford Cardinal,Portland Pilots,81,60,0,2,24,2501,46.3,43.4
+2026-11-29,401917905,South Carolina Upstate Spartans,West Georgia Wolves,82,72,0,2,2908,2698,53.6,36.5
 2026-11-29,401917968,Abilene Christian Wildcats,Dallas Crusaders,106,62,0,2,2000,2163,55.4,42.4
+2026-11-29,401917984,Tulane Green Wave,UL Monroe Warhawks,88,68,0,2,2655,2433,51.6,39.0
+2026-11-29,401918456,James Madison Dukes,William & Mary Tribe,90,86,0,2,256,2729,46.7,45.5
+2026-11-29,401919043,Oklahoma State Cowboys,Tennessee State Tigers,85,71,0,2,197,2634,48.4,37.9
+2026-11-29,401919788,Lafayette Leopards,Le Moyne Dolphins,75,64,0,2,322,2330,45.0,41.4
 2026-11-29,401919851,Notre Dame Fighting Irish,Stonehill Skyhawks,70,51,0,2,87,284,43.9,34.0
 2026-11-29,401920197,Monmouth Hawks,Saint Joseph's Hawks,68,79,0,2,2405,2603,38.0,58.5
+2026-11-29,401920238,App State Mountaineers,Dartmouth Big Green,85,84,0,2,2026,159,41.9,43.5
+2026-11-29,401920280,UIC Flames,Canisius Golden Griffins,83,66,0,2,82,2099,46.0,45.5
 2026-11-29,401920536,Creighton Bluejays,Louisville Cardinals,69,96,1,2,156,97,37.3,57.1
+2026-11-29,401920722,Wyoming Cowboys,Eastern Washington Eagles,88,45,0,2,2751,331,55.4,30.4
+2026-11-29,401920776,Colgate Raiders,Merrimack Warriors,61,54,1,2,2142,2771,36.5,35.8
+2026-11-29,401920869,Sacred Heart Pioneers,NJIT Highlanders,108,103,0,2,2529,2885,61.0,51.9
 2026-11-29,401920954,Southern Illinois Salukis,Portland State Vikings,80,85,0,2,79,2502,48.2,41.8
+2026-11-29,401920965,East Tennessee State Buccaneers,Morehead State Eagles,81,77,0,2,2193,2413,46.8,45.8
 2026-11-29,401921065,San Francisco Dons,Bethune-Cookman Wildcats,75,74,0,2,2539,2065,55.6,50.9
+2026-11-29,401921098,Arkansas State Red Wolves,Rice Owls,118,115,0,2,2032,242,43.2,39.2
+2026-11-29,401921192,Bryant Bulldogs,Iona Gaels,83,72,0,2,2803,314,59.6,36.1
+2026-11-29,401921288,Holy Cross Crusaders,New Hampshire Wildcats,64,70,0,2,107,160,46.6,43.5
+2026-11-29,401921415,UMass Lowell River Hawks,Radford Highlanders,69,76,1,2,2349,2515,44.4,59.1
+2026-11-29,401922049,Longwood Lancers,Maryland Eastern Shore Hawks,86,68,0,2,2344,2379,50.8,44.4
+2026-11-29,401922213,LSU New Orleans Privateers,Florida Gulf Coast Eagles,86,95,0,2,2443,526,42.9,56.1
+2026-11-29,401922232,Houston Cougars,Queens University Royals,95,60,0,2,248,2511,56.3,41.2
+2026-11-29,401922254,Florida State Seminoles,West Florida Argonauts,93,72,1,2,52,2697,71.4,39.3
+2026-11-29,401923263,Florida Atlantic Owls,Davidson Wildcats,72,78,0,2,2226,2166,44.4,51.8
+2026-11-29,401923306,Maine Black Bears,Niagara Purple Eagles,80,89,1,2,311,315,50.0,58.0
 2026-11-29,401924724,Cornell Big Red,St. Lawrence Saints,82,49,0,2,172,2779,47.5,38.0
+2026-11-29,401924745,Yale Bulldogs,Quinnipiac Bobcats,63,56,0,2,43,2514,41.5,39.7
+2026-11-29,401924764,Fairfield Stags,Central Connecticut Blue Devils,71,46,0,2,2217,2115,50.0,34.7
+2026-11-29,401924823,Hofstra Pride,Vermont Catamounts,82,64,0,2,2275,261,57.7,48.0
+2026-11-29,401924898,New Mexico Lobos,Utah State Aggies,77,71,0,2,167,328,51.0,43.9
+2026-11-29,401925067,Texas State Bobcats,Nicholls Colonels,82,61,0,2,326,2447,59.3,37.3
+2026-11-29,401925665,Alabama State Hornets,Arkansas Monticello Boll Weevils,72,60,0,2,2011,2028,44.4,39.1
 2026-11-29,401925783,Duquesne Dukes,South Carolina State Bulldogs,79,53,0,2,2184,2569,56.7,33.3
+2026-11-29,401925821,Charlotte 49ers,Western Carolina Catamounts,84,77,0,2,2429,2717,55.6,43.3
+2026-11-29,401925830,Drake Bulldogs,North Texas Mean Green,47,62,1,2,2181,249,28.8,40.8
+2026-11-29,401925831,Boise State Broncos,North Dakota State Bison,97,73,1,2,68,2449,55.7,48.3
+2026-11-29,401925866,Tulsa Golden Hurricane,IU Indianapolis Jaguars,93,62,0,2,202,85,49.2,33.9
+2026-11-29,401926145,SIU Edwardsville Cougars,UTSA Roadrunners,81,65,0,2,2565,2636,50.8,38.5
+2026-11-29,401926754,Samford Bulldogs,Point Skyhawks,108,63,0,2,2535,2932,54.2,32.4
+2026-11-29,401926815,Charleston Cougars,Howard Bison,86,78,0,2,232,47,44.9,43.9
+2026-11-29,401926869,Oregon State Beavers,Milwaukee Panthers,85,76,0,2,204,270,46.6,42.0
+2026-11-29,401927392,Massachusetts Minutemen,Loyola Chicago Ramblers,66,62,0,2,113,2350,35.0,37.3
+2026-11-29,401928390,Southern Miss Golden Eagles,Grambling Tigers,59,70,0,2,2572,2755,32.3,42.6
+2026-11-29,401928808,Green Bay Phoenix,North Dakota Fighting Hawks,67,75,0,2,2739,155,37.3,37.7
+2026-11-29,401928842,Kent State Golden Flashes,Malone Pioneers,93,51,0,2,2309,556,56.9,32.2
+2026-11-29,401929036,New Haven Chargers,Mitchell Mariners,84,49,0,2,2441,108838,56.5,28.6
+2026-11-29,401929182,Fresno State Bulldogs,South Dakota State Jackrabbits,81,79,1,2,278,2571,43.1,51.7
+2026-11-29,401929368,Texas Southern Tigers,Tarleton State Texans,55,76,0,2,2640,2627,32.3,54.5
+2026-11-29,401929389,Mercer Bears,Georgia Southern-East Georgia Golden Eagles,95,56,0,2,2382,134948,51.5,32.8
+2026-11-30,401911348,Grand Canyon Lopes,Incarnate Word Cardinals,91,71,0,2,2253,2916,53.3,46.4
+2026-11-30,401925898,Washington Huskies,Norfolk State Spartans,68,59,0,2,264,2450,47.8,34.4
