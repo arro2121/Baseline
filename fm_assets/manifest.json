@@ -1,0 +1,428 @@
+[
+  {
+    "name": "kitchen",
+    "file": "hdri/kitchen.hdr",
+    "asset_id": "studio_country_hall",
+    "asset_name": "Studio Country Hall",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_country_hall_1k.hdr",
+    "page": "https://polyhaven.com/a/studio_country_hall",
+    "license": "CC0"
+  },
+  {
+    "name": "forest",
+    "file": "hdri/forest.hdr",
+    "asset_id": "meadow",
+    "asset_name": "Meadow",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/meadow_1k.hdr",
+    "page": "https://polyhaven.com/a/meadow",
+    "license": "CC0"
+  },
+  {
+    "name": "sunset",
+    "file": "hdri/sunset.hdr",
+    "asset_id": "sunset_forest",
+    "asset_name": "Sunset Forest",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/sunset_forest_1k.hdr",
+    "page": "https://polyhaven.com/a/sunset_forest",
+    "license": "CC0"
+  },
+  {
+    "name": "cabin",
+    "file": "hdri/cabin.hdr",
+    "asset_id": "pine_attic",
+    "asset_name": "Pine Attic",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/pine_attic_1k.hdr",
+    "page": "https://polyhaven.com/a/pine_attic",
+    "license": "CC0"
+  },
+  {
+    "slot": "board",
+    "map": "diff",
+    "file": "tex/board_diff.jpg",
+    "asset_id": "kitchen_wood",
+    "asset_name": "Kitchen Wood",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/kitchen_wood/kitchen_wood_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/kitchen_wood",
+    "license": "CC0"
+  },
+  {
+    "slot": "board",
+    "map": "nor",
+    "file": "tex/board_nor.jpg",
+    "asset_id": "kitchen_wood",
+    "asset_name": "Kitchen Wood",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/kitchen_wood/kitchen_wood_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/kitchen_wood",
+    "license": "CC0"
+  },
+  {
+    "slot": "board",
+    "map": "rough",
+    "file": "tex/board_rough.jpg",
+    "asset_id": "kitchen_wood",
+    "asset_name": "Kitchen Wood",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/kitchen_wood/kitchen_wood_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/kitchen_wood",
+    "license": "CC0"
+  },
+  {
+    "slot": "counter",
+    "map": "diff",
+    "file": "tex/counter_diff.jpg",
+    "asset_id": "wood_table",
+    "asset_name": "Wood Table",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table/wood_table_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/wood_table",
+    "license": "CC0"
+  },
+  {
+    "slot": "counter",
+    "map": "nor",
+    "file": "tex/counter_nor.jpg",
+    "asset_id": "wood_table",
+    "asset_name": "Wood Table",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table/wood_table_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/wood_table",
+    "license": "CC0"
+  },
+  {
+    "slot": "counter",
+    "map": "rough",
+    "file": "tex/counter_rough.jpg",
+    "asset_id": "wood_table",
+    "asset_name": "Wood Table",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table/wood_table_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/wood_table",
+    "license": "CC0"
+  },
+  {
+    "slot": "kwall",
+    "map": "diff",
+    "file": "tex/kwall_diff.jpg",
+    "asset_id": "long_white_tiles",
+    "asset_name": "Long White Tiles",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/long_white_tiles/long_white_tiles_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/long_white_tiles",
+    "license": "CC0"
+  },
+  {
+    "slot": "kwall",
+    "map": "nor",
+    "file": "tex/kwall_nor.jpg",
+    "asset_id": "long_white_tiles",
+    "asset_name": "Long White Tiles",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/long_white_tiles/long_white_tiles_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/long_white_tiles",
+    "license": "CC0"
+  },
+  {
+    "slot": "kwall",
+    "map": "rough",
+    "file": "tex/kwall_rough.jpg",
+    "asset_id": "long_white_tiles",
+    "asset_name": "Long White Tiles",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/long_white_tiles/long_white_tiles_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/long_white_tiles",
+    "license": "CC0"
+  },
+  {
+    "slot": "bark_oak",
+    "map": "diff",
+    "file": "tex/bark_oak_diff.jpg",
+    "asset_id": "jolcham_oak_bark_01",
+    "asset_name": "Jolcham Oak Bark 01",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/jolcham_oak_bark_01",
+    "license": "CC0"
+  },
+  {
+    "slot": "bark_oak",
+    "map": "nor",
+    "file": "tex/bark_oak_nor.jpg",
+    "asset_id": "jolcham_oak_bark_01",
+    "asset_name": "Jolcham Oak Bark 01",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/jolcham_oak_bark_01",
+    "license": "CC0"
+  },
+  {
+    "slot": "bark_oak",
+    "map": "rough",
+    "file": "tex/bark_oak_rough.jpg",
+    "asset_id": "jolcham_oak_bark_01",
+    "asset_name": "Jolcham Oak Bark 01",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/jolcham_oak_bark_01",
+    "license": "CC0"
+  },
+  {
+    "slot": "bark_pine",
+    "map": "diff",
+    "file": "tex/bark_pine_diff.jpg",
+    "asset_id": "pine_bark",
+    "asset_name": "Pine Bark",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/pine_bark",
+    "license": "CC0"
+  },
+  {
+    "slot": "bark_pine",
+    "map": "nor",
+    "file": "tex/bark_pine_nor.jpg",
+    "asset_id": "pine_bark",
+    "asset_name": "Pine Bark",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/pine_bark",
+    "license": "CC0"
+  },
+  {
+    "slot": "bark_pine",
+    "map": "rough",
+    "file": "tex/bark_pine_rough.jpg",
+    "asset_id": "pine_bark",
+    "asset_name": "Pine Bark",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/pine_bark",
+    "license": "CC0"
+  },
+  {
+    "slot": "forest_floor",
+    "map": "diff",
+    "file": "tex/forest_floor_diff.jpg",
+    "asset_id": "forest_leaves_03",
+    "asset_name": "Forest Leaves 03",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_03/forest_leaves_03_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/forest_leaves_03",
+    "license": "CC0"
+  },
+  {
+    "slot": "forest_floor",
+    "map": "nor",
+    "file": "tex/forest_floor_nor.jpg",
+    "asset_id": "forest_leaves_03",
+    "asset_name": "Forest Leaves 03",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_03/forest_leaves_03_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/forest_leaves_03",
+    "license": "CC0"
+  },
+  {
+    "slot": "forest_floor",
+    "map": "rough",
+    "file": "tex/forest_floor_rough.jpg",
+    "asset_id": "forest_leaves_03",
+    "asset_name": "Forest Leaves 03",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_03/forest_leaves_03_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/forest_leaves_03",
+    "license": "CC0"
+  },
+  {
+    "slot": "meadow",
+    "map": "diff",
+    "file": "tex/meadow_diff.jpg",
+    "asset_id": "leafy_grass",
+    "asset_name": "Leafy Grass",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/leafy_grass",
+    "license": "CC0"
+  },
+  {
+    "slot": "meadow",
+    "map": "nor",
+    "file": "tex/meadow_nor.jpg",
+    "asset_id": "leafy_grass",
+    "asset_name": "Leafy Grass",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/leafy_grass",
+    "license": "CC0"
+  },
+  {
+    "slot": "meadow",
+    "map": "rough",
+    "file": "tex/meadow_rough.jpg",
+    "asset_id": "leafy_grass",
+    "asset_name": "Leafy Grass",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/leafy_grass",
+    "license": "CC0"
+  },
+  {
+    "slot": "savanna",
+    "map": "diff",
+    "file": "tex/savanna_diff.jpg",
+    "asset_id": "grass_ground",
+    "asset_name": "Grass Ground",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/grass_ground",
+    "license": "CC0"
+  },
+  {
+    "slot": "savanna",
+    "map": "nor",
+    "file": "tex/savanna_nor.jpg",
+    "asset_id": "grass_ground",
+    "asset_name": "Grass Ground",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/grass_ground",
+    "license": "CC0"
+  },
+  {
+    "slot": "savanna",
+    "map": "rough",
+    "file": "tex/savanna_rough.jpg",
+    "asset_id": "grass_ground",
+    "asset_name": "Grass Ground",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/grass_ground",
+    "license": "CC0"
+  },
+  {
+    "slot": "rock",
+    "map": "diff",
+    "file": "tex/rock_diff.jpg",
+    "asset_id": "rock_08",
+    "asset_name": "Rock 08",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_08/rock_08_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/rock_08",
+    "license": "CC0"
+  },
+  {
+    "slot": "rock",
+    "map": "nor",
+    "file": "tex/rock_nor.jpg",
+    "asset_id": "rock_08",
+    "asset_name": "Rock 08",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_08/rock_08_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/rock_08",
+    "license": "CC0"
+  },
+  {
+    "slot": "rock",
+    "map": "rough",
+    "file": "tex/rock_rough.jpg",
+    "asset_id": "rock_08",
+    "asset_name": "Rock 08",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_08/rock_08_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/rock_08",
+    "license": "CC0"
+  },
+  {
+    "slot": "mud",
+    "map": "diff",
+    "file": "tex/mud_diff.jpg",
+    "asset_id": "brown_mud_03",
+    "asset_name": "Brown Mud 03",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_03/brown_mud_03_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/brown_mud_03",
+    "license": "CC0"
+  },
+  {
+    "slot": "mud",
+    "map": "nor",
+    "file": "tex/mud_nor.jpg",
+    "asset_id": "brown_mud_03",
+    "asset_name": "Brown Mud 03",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_03/brown_mud_03_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/brown_mud_03",
+    "license": "CC0"
+  },
+  {
+    "slot": "mud",
+    "map": "rough",
+    "file": "tex/mud_rough.jpg",
+    "asset_id": "brown_mud_03",
+    "asset_name": "Brown Mud 03",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_03/brown_mud_03_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/brown_mud_03",
+    "license": "CC0"
+  },
+  {
+    "slot": "logwall",
+    "map": "diff",
+    "file": "tex/logwall_diff.jpg",
+    "asset_id": "wood_trunk_wall",
+    "asset_name": "Wood Trunk Wall",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_trunk_wall/wood_trunk_wall_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/wood_trunk_wall",
+    "license": "CC0"
+  },
+  {
+    "slot": "logwall",
+    "map": "nor",
+    "file": "tex/logwall_nor.jpg",
+    "asset_id": "wood_trunk_wall",
+    "asset_name": "Wood Trunk Wall",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_trunk_wall/wood_trunk_wall_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/wood_trunk_wall",
+    "license": "CC0"
+  },
+  {
+    "slot": "logwall",
+    "map": "rough",
+    "file": "tex/logwall_rough.jpg",
+    "asset_id": "wood_trunk_wall",
+    "asset_name": "Wood Trunk Wall",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_trunk_wall/wood_trunk_wall_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/wood_trunk_wall",
+    "license": "CC0"
+  },
+  {
+    "slot": "floor",
+    "map": "diff",
+    "file": "tex/floor_diff.jpg",
+    "asset_id": "wood_floor_worn",
+    "asset_name": "Wood Floor Worn",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor_worn/wood_floor_worn_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/wood_floor_worn",
+    "license": "CC0"
+  },
+  {
+    "slot": "floor",
+    "map": "nor",
+    "file": "tex/floor_nor.jpg",
+    "asset_id": "wood_floor_worn",
+    "asset_name": "Wood Floor Worn",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor_worn/wood_floor_worn_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/wood_floor_worn",
+    "license": "CC0"
+  },
+  {
+    "slot": "floor",
+    "map": "rough",
+    "file": "tex/floor_rough.jpg",
+    "asset_id": "wood_floor_worn",
+    "asset_name": "Wood Floor Worn",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor_worn/wood_floor_worn_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/wood_floor_worn",
+    "license": "CC0"
+  },
+  {
+    "slot": "stone",
+    "map": "diff",
+    "file": "tex/stone_diff.jpg",
+    "asset_id": "stacked_stone_wall",
+    "asset_name": "Stacked Stone Wall",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stacked_stone_wall/stacked_stone_wall_diff_1k.jpg",
+    "page": "https://polyhaven.com/a/stacked_stone_wall",
+    "license": "CC0"
+  },
+  {
+    "slot": "stone",
+    "map": "nor",
+    "file": "tex/stone_nor.jpg",
+    "asset_id": "stacked_stone_wall",
+    "asset_name": "Stacked Stone Wall",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stacked_stone_wall/stacked_stone_wall_nor_gl_1k.jpg",
+    "page": "https://polyhaven.com/a/stacked_stone_wall",
+    "license": "CC0"
+  },
+  {
+    "slot": "stone",
+    "map": "rough",
+    "file": "tex/stone_rough.jpg",
+    "asset_id": "stacked_stone_wall",
+    "asset_name": "Stacked Stone Wall",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stacked_stone_wall/stacked_stone_wall_rough_1k.jpg",
+    "page": "https://polyhaven.com/a/stacked_stone_wall",
+    "license": "CC0"
+  }
+]
