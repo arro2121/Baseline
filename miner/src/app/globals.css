@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0f19;
+  --card: #131a2a;
+  --gem: #10b981;
+  --nugget: #f59e0b;
+  --mine: #ef4444;
+  --accent: #22d3ee;
+}
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  color: #e2e8f0;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 110%, rgba(16, 185, 129, 0.06), transparent 70%),
+    var(--bg);
+}
+
+/* ---------- tiles: a real 3D card flip ---------- */
+.flip-card {
+  perspective: 900px;
+  position: relative;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.flip-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transition-delay: inherit;
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-card:not(:disabled):active .flip-inner {
+  transform: scale(0.94);
+}
+/* the 8 you did not pick: shown, but dimmed, so you see where the mines were */
+.flip-card.is-dim {
+  opacity: 0.5;
+  transform: scale(0.94);
+}
+.flip-card.is-picked {
+  z-index: 2;
+}
+.flip-card.is-picked .flip-back {
+  box-shadow: 0 0 0 3px currentColor, 0 0 28px currentColor;
+}
+
+/* tiles deal in for each new board */
+.tile-deal {
+  animation: tile-deal 0.34s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+@keyframes tile-deal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.85);
+  }
+}
+
+.gem-pop {
+  animation: gem-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 0.2s both;
+}
+@keyframes gem-pop {
+  from {
+    transform: scale(0.3) rotate(-20deg);
+  }
+}
+.mine-pop {
+  animation: mine-pop 0.5s ease 0.2s both;
+}
+@keyframes mine-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.35);
+  }
+}
+
+/* a quick emerald glow behind the board on a safe pick */
+.safe-burst {
+  animation: safe-burst 0.7s ease-out both;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.35), transparent 65%);
+}
+@keyframes safe-burst {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+/* stage 15+: the board breathes with the heartbeat */
+.deep-pulse {
+  animation: deep-pulse 1.1s ease-in-out infinite;
+}
+@keyframes deep-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  15% {
+    filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.35));
+  }
+}
+
+/* ---------- the explosion ---------- */
+.shake {
+  animation: shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes shake {
+  10%,
+  90% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+  20%,
+  80% {
+    transform: translate3d(5px, -3px, 0);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-9px, 4px, 0) rotate(-0.6deg);
+  }
+  40%,
+  60% {
+    transform: translate3d(9px, -4px, 0) rotate(0.6deg);
+  }
+}
+.crimson-flash {
+  animation: crimson 1.1s ease-out both;
+  background:
+    radial-gradient(ellipse at center, rgba(239, 68, 68, 0.25) 0%, rgba(127, 29, 29, 0.55) 60%, rgba(69, 10, 10, 0.85) 100%);
+}
+@keyframes crimson {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- small things ---------- */
+.nug-pop {
+  animation: nug-pop 0.9s ease-out both;
+}
+@keyframes nug-pop {
+  from {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+.modal-in {
+  animation: modal-in 0.32s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shake,
+  .deep-pulse,
+  .tile-deal,
+  .gem-pop,
+  .mine-pop {
+    animation: none !important;
+  }
+  .flip-inner {
+    transition-duration: 0.01s;
+  }
+}
