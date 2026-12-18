@@ -947,9 +947,7 @@ date,id,home,away,hs,as,neutral,type,hid,aid,hfg,afg
 2026-12-13,401928846,Ohio Bobcats,Kent State Tuscarawas Golden Eagles,113,51,0,2,195,134939,53.4,26.7
 2026-12-13,401929360,Arkansas Razorbacks,UT Arlington Mavericks,101,71,0,2,8,250,56.5,44.8
 2026-12-13,401929448,Coastal Carolina Chanticleers,Carolina University Bruins,91,49,0,2,324,108942,47.1,32.1
-2026-12-14,401917571,Loyola Marymount Lions,McNeese Cowboys,56,75,1,2,2351,2377,33.3,48.4
 2026-12-14,401919833,Mercyhurst Lakers,Mount Aloysius Mounties,87,51,0,2,2385,111943,43.8,36.4
-2026-12-14,401921890,Washington Huskies,UCLA Bruins,78,91,0,2,264,26,49.1,53.8
 2026-12-14,401922235,Sacred Heart Pioneers,Queens University Royals,85,89,0,2,2529,2511,47.1,52.7
 2026-12-14,401927869,Northern Arizona Lumberjacks,Justice Lions,93,65,0,2,2464,130183,55.6,42.9
 2026-12-15,401911527,UC Davis Aggies,California Baptist Lancers,71,53,0,2,302,2856,44.4,34.6
@@ -1050,12 +1048,14 @@ date,id,home,away,hs,as,neutral,type,hid,aid,hfg,afg
 2026-12-17,401921069,Texas State Bobcats,San Francisco Dons,52,64,0,2,326,2539,38.5,38.8
 2026-12-17,401921111,Southern Indiana Screaming Eagles,Bellarmine Knights,74,67,0,2,88,91,46.3,56.0
 2026-12-17,401921145,Elon Phoenix,Longwood Lancers,90,85,0,2,2210,2344,52.5,45.5
+2026-12-17,401921179,IU Indianapolis Jaguars,Judson Eagles,122,61,0,2,85,546,52.9,42.6
 2026-12-17,401921725,Miami Hurricanes,Alcorn State Braves,119,56,0,2,2390,2016,66.1,26.8
 2026-12-17,401921758,UCF Knights,Florida International Panthers,76,85,0,2,2116,2229,36.5,44.7
 2026-12-17,401921770,West Virginia Mountaineers,Northern Arizona Lumberjacks,82,65,0,2,277,2464,50.0,42.6
 2026-12-17,401922236,Queens University Royals,UNC Asheville Bulldogs,76,58,0,2,2511,2427,47.2,38.9
 2026-12-17,401922243,Wright State Raiders,Stetson Hatters,94,79,0,2,2750,56,60.4,43.5
 2026-12-17,401922256,West Florida Argonauts,Alabama State Hornets,57,58,0,2,2697,2011,34.7,47.5
+2026-12-17,401922513,Murray State Racers,Illinois State Redbirds,95,69,0,2,93,2287,48.6,48.0
 2026-12-17,401925834,North Texas Mean Green,Winthrop Eagles,74,67,0,2,249,2737,34.8,31.7
 2026-12-17,401926075,Oregon Ducks,Southern Jaguars,100,85,0,2,2483,2582,45.6,47.6
 2026-12-17,401926163,The Citadel Bulldogs,Toccoa Falls Eagles,96,57,0,2,2643,2648,66.1,33.3
@@ -1063,3 +1063,19 @@ date,id,home,away,hs,as,neutral,type,hid,aid,hfg,afg
 2026-12-17,401926828,Hampton Pirates,Mid Atlantic Christian Mustangs,122,59,0,2,2261,108806,56.6,31.9
 2026-12-17,401928816,Toledo Rockets,Oakland Golden Grizzlies,84,83,0,2,2649,2473,60.3,44.3
 2026-12-17,401930159,UTEP Miners,UT Permian Basin Falcons,87,63,0,2,2638,3081,66.7,43.1
+2026-12-18,401906812,Oklahoma Sooners,Jackson State Tigers,100,58,0,2,201,2296,68.3,40.7
+2026-12-18,401909691,Duke Blue Devils,Grambling Tigers,99,64,0,2,150,2755,46.9,41.4
+2026-12-18,401911528,UC Davis Aggies,Idaho State Bengals,83,58,0,2,302,304,51.6,28.6
+2026-12-18,401917944,Central Arkansas Bears,Champion Christian Tigers,123,54,0,2,2110,3134,59.0,30.2
+2026-12-18,401919026,UAB Blazers,Middle Tennessee Blue Raiders,70,83,0,2,5,2393,46.2,50.0
+2026-12-18,401920724,Eastern Washington Eagles,Seattle Pacific Falcons,91,68,0,2,331,2548,54.0,47.3
+2026-12-18,401920730,Iowa Hawkeyes,Bethune-Cookman Wildcats,66,58,0,2,2294,2065,45.5,36.0
+2026-12-18,401920813,Texas A&M Aggies,Holy Cross Crusaders,86,70,0,2,245,107,45.1,45.5
+2026-12-18,401920927,Nebraska Cornhuskers,Mount St. Mary's Mountaineers,105,47,0,2,158,116,48.6,27.4
+2026-12-18,401921163,Howard Bison,North Carolina A&T Aggies,82,56,0,2,47,2448,47.0,41.4
+2026-12-18,401921172,Oregon State Beavers,Cleveland State Vikings,107,76,0,2,204,325,53.8,43.3
+2026-12-18,401924782,Wagner Seahawks,Manhattan Jaspers,71,81,0,2,2681,2363,35.7,54.3
+2026-12-18,401924957,Houston Christian Huskies,Nicholls Colonels,85,61,0,2,2277,2447,51.5,34.3
+2026-12-18,401925634,Liberty Flames,Coppin State Eagles,81,62,0,2,2335,2154,59.2,49.0
+2026-12-18,401928792,New Mexico State Aggies,Southwest Mustangs,115,55,0,2,166,3154,59.2,35.0
+2026-12-18,401928809,North Dakota Fighting Hawks,Green Bay Phoenix,87,80,0,2,155,2739,49.2,44.8
