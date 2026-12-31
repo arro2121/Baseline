@@ -93,9 +93,9 @@
    ]
   },
   {
-   "name": "Cosmic Games",
-   "short_name": "Play",
-   "url": "./?sport=cosmic&tab=battle",
+   "name": "Database",
+   "short_name": "Database",
+   "url": "./?sport=db",
    "icons": [
     {
      "src": "icon-192.png",
