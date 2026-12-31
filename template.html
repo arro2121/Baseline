@@ -2095,6 +2095,28 @@ body .czflash.t-supernova{background:radial-gradient(circle,rgba(248,250,252,.95
 .czjudge{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;color:var(--muted)}.czjudge-orb{width:22px;height:22px;border-radius:50%;background:conic-gradient(#c084fc,#38bdf8,#fde68a,#c084fc);animation:czspin 1s linear infinite}@keyframes czspin{to{transform:rotate(360deg)}}
 /* Cosmic only (COSMIC_ONLY): the sports sections' navigation stays out of sight */
 body.cosmic-only #sportNav,body.cosmic-only #lgStrip,body.cosmic-only #openUpdate,body.cosmic-only #searchBtn{display:none!important}
+body.no-cosmic [data-sport="cosmic"],body.no-cosmic [data-nav="cosmic"],body.no-cosmic [data-go="cosmic"],body.no-cosmic [data-go^="cz:"],body.no-cosmic .cosmic-entry{display:none!important}
+/* the Database */
+.tdblink{display:inline-block;margin-top:4px;font-size:.85rem;color:inherit;opacity:.9}
+.dbchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.dbchips::-webkit-scrollbar{display:none}
+.dbchips button{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:inherit;border-radius:999px;padding:7px 13px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
+.dbchips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.dbtabs{margin:4px 0 14px;overflow-x:auto;max-width:100%}.dbtabs button,.dbseg button{white-space:nowrap}.dbseg{margin:0 0 12px;overflow-x:auto;max-width:100%}
+.dbbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.dbbar label{display:flex;gap:8px;align-items:center;font-weight:600}.dbbar .field{max-width:320px}.dbbar input.field,.dbbody input.field{text-align:left}.dbvs{color:var(--muted);font-weight:600}
+.dbbody .card{margin-bottom:14px}.dbbody .sgname small{text-transform:none;letter-spacing:0;font-weight:400;margin-left:6px}
+table.rank.dbt{min-width:0}table.rank.dbt td,table.rank.dbt th{padding:7px 9px}table.rank.dbt td .linkbtn{font-weight:600}
+.dbteam{text-align:left}.dbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.dbtile{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;text-align:left;font:inherit;font-weight:600;color:inherit;cursor:pointer}.dbtile:hover{background:var(--surface-2)}
+.dbhero h2{margin:0 0 4px}.dbfacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:12px 0}
+.dbfact{background:var(--surface-2);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.dbfact small{color:var(--muted);font-size:.75rem}.dbfact b{font-size:1.2rem}.dbfact span{font-size:.78rem;color:var(--muted)}
+.dbacts{display:flex;gap:8px;flex-wrap:wrap}
+table.dbgames{width:100%;border-collapse:collapse;font-size:.88rem}table.dbgames td{padding:7px 8px;border-bottom:1px solid var(--line-2);vertical-align:top}
+table.dbgames td:first-child,table.dbgames .dbtag{white-space:nowrap;color:var(--muted)}table.dbgames .dbm b{margin:0 2px 0 4px}table.dbgames .dbm span{color:var(--muted)}
+.dbsp{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}.dbval{font-weight:800;color:var(--ink)!important}
+.dbres{font-weight:800;width:20px}.dbres.rW{color:#34d399}.dbres.rL{color:#f87171}.dbres.rT{color:var(--muted)}
+.dbrc{font-size:.7rem;font-weight:700;color:#0b1020;background:#fde68a;border-radius:6px;padding:1px 5px}
+.dbmore{margin-top:10px}.dbcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 14px}
+@media (max-width:520px){.dbbar .field{max-width:100%;flex:1}table.dbgames .dbtag{display:none}}
 .czgame{display:grid;gap:10px}.czg-top{display:flex;justify-content:space-between;align-items:center}.czg-st{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f87171}
 .czg-board{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(192,132,252,.14));border:1px solid var(--line-2)}
 .czg-tm{display:grid;justify-items:center;gap:2px}.czg-tm b{font-size:.9rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.czg-tm span{font-size:2.4rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}.czg-tm.me span{color:#fde68a}
@@ -2550,7 +2572,7 @@ dialog.onb p{margin:0 0 12px}
     <button data-sport="comets" aria-pressed="false" id="cometsChip" aria-label="Comets: articles"><span aria-hidden="true">📰</span>Comets<small class="chipsub" aria-hidden="true">Articles</small></button>
     <button data-sport="following" aria-pressed="false"><span aria-hidden="true">★</span>Following</button>
     <button data-sport="play" aria-pressed="false"><span aria-hidden="true">🎯</span>Picks</button>
-    <button data-sport="cosmic" aria-pressed="false"><span aria-hidden="true">🪐</span>Cosmic</button>
+    <button data-sport="db" aria-pressed="false"><span aria-hidden="true">📚</span>Database</button>
     <button data-sport="record" aria-pressed="false"><span aria-hidden="true">📈</span>Record</button>
     <span class="navsep" role="separator" aria-hidden="true"></span>
     <button data-sport="tennis" aria-pressed="true"><span aria-hidden="true">🎾</span>Tennis</button>
@@ -2689,6 +2711,7 @@ dialog.onb p{margin:0 0 12px}
   <div id="cometsView" hidden></div>
   <div id="recordView" hidden></div>
   <div id="cosmicView" hidden></div>
+  <div id="dbView" hidden></div>
   <div id="teamView" hidden>
     <div class="lghead"><div><h1 id="lgTitle"></h1><p id="lgSub"></p></div>
       <div class="seg" role="group" aria-label="Section" id="ttSeg"><button data-tt="games" aria-pressed="true">Games</button><button data-tt="stand" aria-pressed="false">Standings</button><button data-tt="news" aria-pressed="false">News</button><button data-tt="lead" aria-pressed="false">Leaders</button><button data-tt="rank" aria-pressed="false">Ratings</button><button data-tt="odds" aria-pressed="false">Odds</button><button data-tt="model" aria-pressed="false">Model</button><button data-tt="predict" aria-pressed="false">Predict</button></div></div>
@@ -2764,31 +2787,16 @@ dialog.onb p{margin:0 0 12px}
   </div>
 </dialog>
 <dialog id="newDlg" class="modal packd" aria-labelledby="newTitle"><div class="dlg">
-  <div class="pkhead"><span>✨</span><div><h2 id="newTitle">What's new in Cosmo Sports</h2><p>Cosmic: bet free coins, rip packs, pull one-of-a-kind cards.</p></div></div>
+  <div class="pkhead"><span>✨</span><div><h2 id="newTitle">What's new in Cosmo Sports</h2><p>Cosmo Sports is becoming a sports database.</p></div></div>
   <ul class="newlist">
-    <li><i>⚾</i><span><b>Cosmic Games: your cards play whole games.</b> In Cosmic › Play, build a lineup of up to five cards in any sport and it plays a full simulated game against a real person or the AI, play by play: nine innings, four quarters, three periods, ninety minutes or a tennis match. College football and basketball cards play too.</span></li>
-    <li><i>📊</i><span><b>Box scores, grades and game rankings.</b> Every card gets its own stat line and a grade out of 10, the best is the player of the game, and a game rating that starts at 1,000 ranks every player on Leaders. Replay any game from Results.</span></li>
-    <li><i>🔥</i><span><b>Living cards.</b> When a player or team you own has a big real game, every copy of their card catches fire for a day with the stat line ("327 pass yds · 4 pass TD"), and big games level cards up with a celebration.</span></li>
-    <li><i>✨</i><span><b>A whole new look in motion.</b> A deep, drifting starfield, rare cards with real holographic foil that follows your phone's tilt, touchdown and goal bursts on live scores, and smoother moves between sections.</span></li>
-    <li><i>⏳</i><span><b>Limited-time packs.</b> Event packs for the big moments of the year, with countdowns and cards in an event-only frame.</span></li>
-    <li><i>🏆</i><span><b>Standings by division.</b> Standings now open on the divisions, with a switch to the full conference (MLB: league) tables that decide seeds and wild cards.</span></li>
+    <li><i>📚</i><span><b>The Database.</b> A new section for looking things up: every past season's standings and results, each team's history season by season, head-to-head records between any two teams, league records and streaks, and players. In the top chips, the bottom bar and More.</span></li>
+    <li><i>🏛️</i><span><b>All-time greats and great moments.</b> The 200 greatest players across the leagues and the greatest moments in sports history, ranked, in the Database.</span></li>
+    <li><i>🧹</i><span><b>Cards and betting are gone.</b> Cosmic (coins, bets, card packs, the Market and Cosmic Games) has been retired. Your account stays, for your teams, picks and settings.</span></li>
     <li><i>🛡️</i><span><b>Safer accounts.</b> Sign out everywhere, make a new account key, and Face ID, fingerprint or passcode is now required for every passkey sign-in. Reported names are reviewed by a person.</span></li>
     <li><i>🎬</i><span><b>Smoother highlights and a faster start.</b> Clips stream at the quality your connection can handle, and tennis ratings load only when you open Tennis.</span></li>
-        <li><i>🎡</i><span><b>Daily spin and parlays.</b> Spin the wheel once a day for coins or a free pack, and combine 2 to 5 picks into one parlay for a bigger payout.</span></li>
-    <li><i>💎</i><span><b>Seasons and suspenseful packs.</b> Climb from Bronze to Cosmic each month for coin rewards. Pack cards now glow brighter the rarer they are before they flip.</span></li>
-    <li><i>🎯</i><span><b>Daily quests.</b> Three new ones every day in Cosmic (open packs, place a parlay, grade a card…), each paying coins, with a bonus for all three.</span></li>
-    <li><i>⭐</i><span><b>Wishlist.</b> Star any card from its page; Cosmic tells you when one is for sale and the Market can show only those.</span></li>
-    <li><i>📊</i><span><b>Collection stats.</b> What your cards are worth and how that moves, your most valuable cards, rarity and league breakdowns, and your last packs.</span></li>
-    <li><i>🎲</i><span><b>Your chances.</b> A calculator on the Packs page: the odds of pulling a Moon, a Sun or anything else over any number of packs.</span></li>
     <li><i>📅</i><span><b>This week in sports history.</b> The Iconic Moments on their dates, on Today.</span></li>
-    <li><i>💾</i><span><b>Download my data.</b> Save a copy of your Cosmic account any time; the service also backs everything up daily.</span></li>
-    <li><i>📱</i><span><b>Easier to get around.</b> One bar at the bottom (Today, Scores, Cosmic, Following, More), a league strip at the top, swipe between tabs and pull down to refresh.</span></li>
     <li><i>🏈</i><span><b>College football and basketball.</b> The best 100 programs in each, with live scores, AP rankings, conference standings, news and a Predict page built on every Division I game since 2018.</span></li>
     <li><i>⏰</i><span><b>Game-day reminders.</b> An hour before your teams play, a heads-up with the start time and Cosmo's pick. Follow a team with ☆ and turn on notifications.</span></li>
-    <li><i>🔑</i><span><b>Sign in with a passkey.</b> Cosmic accounts now use passkeys: Face ID, your fingerprint or your device's passcode. Your coins, cards, followed teams and settings are saved to your account and follow you to any device.</span></li>
-    <li><i>🃏</i><span><b>Every player has cards.</b> Every player on every NFL, NBA, MLB, NHL and Premier League roster now comes in all seven tiers, from 1 of 1,000 to the one-and-only 1 of 1, each drawn as their own planet. Open player packs to chase your favorites.</span></li>
-    <li><i>🛒</i><span><b>Packs and the Market.</b> Rip Jupiter, Venus, Mars, Moon and Sun packs (every rarity is a body in the solar system, up to the 1-of-1 Sun), then keep your pulls, sell them back to the shop, or list them for other collectors.</span></li>
-    <li><i>🪐</i><span><b>Cosmic.</b> Bet free Cosmic Coins on real games at prices set from real sportsbook lines, climb the leaderboards, and spend your winnings on packs of limited-edition team and player cards, from 1 of 1,000 all the way to the one-and-only 1 of 1. Better packs have better odds. Coins have no cash value.</span></li>
     <li><i>🎲</i><span><b>Season odds.</b> The rest of every season is played out 10,000 times each night: playoff, division and title chances for every team, charted over time, plus what each team's next game is worth. In the new Odds tab of every league.</span></li>
     <li><i>🔥</i><span><b>Most at stake.</b> The games that swing the playoff races most, on Today and in each Odds tab, with luck (wins above what the scoring says) and the toughest schedules left.</span></li>
     <li><i>🏈</i><span><b>NFL leaders for 2026,</b> now with rushing, sacks, tackles and interceptions.</span></li>
@@ -2799,7 +2807,7 @@ dialog.onb p{margin:0 0 12px}
     <li><i>📰</i><span><b>Comets.</b> Articles and takes from Cosmo Sports, right in the app. The newest one shows on Today.</span></li>
     <li><i>⚽</i><span><b>Likeliest scores</b> for Premier League matches, plus over 2.5 goals and both teams to score.</span></li>
   </ul>
-  <div class="pkfoot"><small>Everything is explained in More › Guide.</small><button class="btn" type="button" data-new="close">Later</button><button class="btn primary" type="button" data-new="play">Open Cosmic</button></div>
+  <div class="pkfoot"><small>Everything is explained in More › Guide.</small><button class="btn" type="button" data-new="close">Later</button><button class="btn primary" type="button" data-new="db">Open the Database</button></div>
 </div></dialog>
 <div class="offbar" id="offBar" role="status" hidden>📡 Offline · showing the last saved scores</div>
 <dialog id="infoDlg" class="modal packd" aria-labelledby="infoTitle"><div class="dlg" id="infoBody"></div></dialog>
@@ -2809,7 +2817,7 @@ dialog.onb p{margin:0 0 12px}
 <nav class="bottombar" aria-label="Sections">
   <button data-nav="universe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><ellipse cx="12" cy="12" rx="10" ry="3.6" transform="rotate(-20 12 12)"/></svg><span>Today</span></button>
   <button data-nav="scores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 10v4M17 10v4"/></svg><span>Scores</span><i class="navdot" id="navLiveDot" hidden></i></button>
-  <button data-nav="cosmic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-24 12 12)"/></svg><span>Cosmic</span></button>
+  <button data-nav="db"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg><span>Database</span></button>
   <button data-nav="following"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span>Following</span></button>
   <button data-nav="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span>More</span></button>
 </nav>
@@ -2817,12 +2825,11 @@ dialog.onb p{margin:0 0 12px}
   <div class="sheetin">
     <div class="grab"></div>
     <button class="sheetrow" data-go="universe"><b>Today &amp; picks</b><span>Every game across the five leagues, and your picks against the model</span></button>
-    <button class="sheetrow" data-go="cosmic"><b>🪐 Cosmic</b><span>Bet free Cosmic Coins on real games and collect limited-edition team and player cards</span></button>
-    <button class="sheetrow" data-go="cz:battle"><b>⚾ Cosmic Games</b><span>Your cards play whole games, play by play, against real people or the AI</span></button>
+    <button class="sheetrow" data-go="db"><b>📚 Database</b><span>Past seasons, team histories, head-to-head records, records and streaks, and players</span></button>
     <button class="sheetrow" data-go="record"><b>📈 Track record</b><span>Every pick since launch, locked in before the game, and how it does against the odds</span></button>
     <button class="sheetrow" data-go="comets"><b>📰 Comets</b><span>Articles and takes from Cosmo Sports</span></button>
     <button class="sheetrow" data-go="play"><b>Picks</b><span>The Daily 3 and your record against the Cosmo model</span></button>
-    <button class="sheetrow" data-go="account"><b id="moreAcct">👤 Sign in</b><span>Your Cosmic account: coins, cards, and your teams and settings on every device</span></button>
+    <button class="sheetrow" data-go="account"><b id="moreAcct">👤 Sign in</b><span>Your account: your teams, picks and settings on every device</span></button>
     <button class="sheetrow" data-go="settings"><b>Notifications</b><span>Alerts for your teams, close finishes and final scores</span></button>
     <button class="sheetrow" data-go="following"><b>★ Following</b><span>Your teams' live scores, results and next games</span></button>
     <button class="sheetrow" data-go="search"><b>Find a team</b><span>Any NFL, NBA, MLB, NHL or Premier League team</span></button>
@@ -2847,8 +2854,8 @@ dialog.onb p{margin:0 0 12px}
     <div class="setrow wrapr" id="voiceRow2"><div><b>Voice speed</b><small>How fast plays are read aloud</small></div>
       <div class="seg" role="group" aria-label="Voice speed"><button type="button" data-vrate="0.9">Slower</button><button type="button" data-vrate="1.05">Normal</button><button type="button" data-vrate="1.25">Faster</button></div></div>
     <div class="setrow"><div><b>Start on</b><small>What the app shows when it opens</small></div>
-      <select class="field" id="startSel" aria-label="Start page" style="max-width:170px"><option value="">Last page</option><option value="universe">Today (all leagues)</option><option value="play">Picks</option><option value="cosmic">Cosmic</option><option value="record">Track record</option><option value="comets">Comets</option><option value="following">★ Following</option><option value="tennis">Tennis</option><option value="nfl">NFL</option><option value="nba">NBA</option><option value="mlb">MLB</option><option value="nhl">NHL</option><option value="epl">Premier League</option><option value="cfb">College Football</option><option value="cbb">College Basketball</option></select></div>
-    <div class="setrow" id="acctRow" hidden><div><b>Account</b><small id="acctSummary">Signed in</small></div><div class="setbtns"><button class="btn primary" type="button" id="acctIn" hidden>Sign in</button><button class="btn" type="button" id="acctOut">Sign out</button><button class="btn danger" type="button" id="acctDel">Delete account</button></div></div>
+      <select class="field" id="startSel" aria-label="Start page" style="max-width:170px"><option value="">Last page</option><option value="universe">Today (all leagues)</option><option value="play">Picks</option><option value="db">Database</option><option value="record">Track record</option><option value="comets">Comets</option><option value="following">★ Following</option><option value="tennis">Tennis</option><option value="nfl">NFL</option><option value="nba">NBA</option><option value="mlb">MLB</option><option value="nhl">NHL</option><option value="epl">Premier League</option><option value="cfb">College Football</option><option value="cbb">College Basketball</option></select></div>
+    <div class="setrow" id="acctRow" hidden><div><b>Account</b><small id="acctSummary">Signed in</small></div><div class="setbtns"><button class="btn primary" type="button" id="acctIn" hidden>Sign in</button><button class="btn" type="button" id="acctExp">Download my data</button><button class="btn" type="button" id="acctOut">Sign out</button><button class="btn danger" type="button" id="acctDel">Delete account</button></div></div>
     <div class="setrow"><div><b>Help and support</b><small>Questions, problems, or a report about a player</small></div><a class="btn" href="support.html" target="_blank" rel="noopener">Support</a></div>
     <div class="setrow"><div><b>Following</b><small id="favSummary">Teams you follow</small></div><button class="btn" type="button" data-ui="close search">Manage</button></div>
     <div class="setrow"><div><b>Tennis tour</b><small>The tour shown when tennis opens</small></div>
@@ -2872,7 +2879,7 @@ dialog.onb p{margin:0 0 12px}
     <h3>Not affiliated</h3>
     <p>Cosmo Sports is an independent app. It isn't affiliated with or endorsed by ESPN, the NFL, NBA, MLB, NHL, the Premier League, the ATP, the WTA or any team. Team and player names are used only to identify them; the app shows no team logos, player photos, league marks or video clips.</p>
     <h3>Your privacy</h3>
-    <p>No ads and no tracking. Your account keeps your teams, picks, settings and Cosmic cards so they follow you to any device, and you can delete it any time in Settings. Alerts send only what they need. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of use</a> · <a href="support.html" target="_blank" rel="noopener">Support</a></p>
+    <p>No ads and no tracking. Your account keeps your teams, picks and settings so they follow you to any device, and you can delete it any time in Settings. Alerts send only what they need. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of use</a> · <a href="support.html" target="_blank" rel="noopener">Support</a></p>
     <div class="dlgfoot"><small id="aboutVer"></small><button class="btn" type="button" data-ui="close">Done</button></div>
   </div>
 </dialog>
@@ -2880,9 +2887,9 @@ dialog.onb p{margin:0 0 12px}
 <dialog id="helpDlg" class="modal wide" aria-labelledby="helpTitle">
   <div class="dlg helpbody">
     <h2 id="helpTitle">How Cosmo Sports works</h2>
-    <nav class="helptoc" aria-label="Guide sections"><a href="#h-around">Getting around</a><a href="#h-predict">Predictions</a><a href="#h-numbers">Reading the numbers</a><a href="#h-model">The Model tab</a><a href="#h-games">Games</a><a href="#h-cosmicgames">Cosmic Games</a><a href="#h-comets">Comets</a><a href="#h-alerts">Alerts</a><a href="#h-picks">Picks</a><a href="#h-bet">Betting terms</a></nav>
+    <nav class="helptoc" aria-label="Guide sections"><a href="#h-around">Getting around</a><a href="#h-predict">Predictions</a><a href="#h-numbers">Reading the numbers</a><a href="#h-model">The Model tab</a><a href="#h-games">Games</a><a href="#h-db">Database</a><a href="#h-comets">Comets</a><a href="#h-alerts">Alerts</a><a href="#h-picks">Picks</a><a href="#h-bet">Betting terms</a></nav>
     <h3 id="h-around">Getting around</h3>
-    <p>The bar at the bottom has five stops. <b>Today</b> shows every game across the leagues. <b>Scores</b> opens the league you looked at last; switch leagues with the chips at the top. <b>Picks</b> has the Daily 3 and your record against the model. <b>Following</b> gathers your teams. <b>More</b> has search, settings and this guide. In a league, the tabs are Games, Standings, News, Leaders, Ratings, <b>Model</b> and <b>Predict</b>.</p>
+    <p>The bar at the bottom has five stops. <b>Today</b> shows every game across the leagues. <b>Scores</b> opens the league you looked at last; switch leagues with the chips at the top. <b>Database</b> has past seasons, team histories, head-to-head records, records and players. <b>Following</b> gathers your teams. <b>More</b> has Picks, search, settings and this guide. In a league, the tabs are Games, Standings, News, Leaders, Ratings, <b>Model</b> and <b>Predict</b>.</p>
     <h3 id="h-predict">How the predictions work</h3>
     <p>Every league has its own model, built the same way as the tennis one: walk through every game in date order, record what was known about both teams <i>before</i> each game, fit the model on older seasons and test it on seasons it never saw.</p>
     <p>What the team models know before a game: an <b>Elo rating</b> that moves after every result (by more for upsets and big wins) and drifts back toward average between seasons; an <b>opponent-adjusted scoring margin</b>, where recent games count most; <b>offense and defense</b>; <b>form</b> over the last 10 games; <b>rest</b> (and back-to-backs in the NBA and NHL); <b>home advantage</b>; and a factor for each sport: <b>starting pitchers</b> in MLB (runs allowed in their recent starts), <b>starting quarterback</b> continuity in the NFL, <b>shot share</b> in the NHL, <b>shots on target</b> in the Premier League and <b>shooting</b> in the NBA. A factor is kept only if it improves the predictions on a separate validation season.</p>
@@ -2895,8 +2902,8 @@ dialog.onb p{margin:0 0 12px}
     <p>Each league's report card: how often it picked the winner on seasons it never saw, its log-loss and Brier scores (lower is better; they punish confident misses), the same numbers for Elo alone and, where we have them, for the betting market on the same games. The <b>calibration</b> chart checks that when the model says 70%, it happens about 70% of the time. <b>What the model weighs</b> shows how much each factor helps.</p>
     <h3 id="h-games">Games, box scores and replays</h3>
     <p>Tap any game for its page: an animated field that replays each play, the win-probability chart with its turning points, the box score, team stats and game info. Before and during a game, Game info shows the model's reasons, the projected score and how the model compares with the betting line. Tap ☆ next to a team to follow it. <b>🎧 Listen</b> in a live game reads each play aloud like a radio call.</p>
-    <h3 id="h-cosmicgames">Cosmic Games</h3>
-    <p>In <b>Cosmic › Play</b>, pick a sport and a lineup of up to five of your cards from it. Each card has a <b>game rating</b> from its rarity, its level and how good the real athlete or team is, and a lineup's strength is the average of its five spots (an empty spot plays like a replacement-level player). The two lineups then play a whole game, at-bat by at-bat or possession by possession: nine innings in baseball, four quarters in football and the NBA (two halves in college basketball), three periods in hockey with overtime and a shootout, ninety minutes in soccer with penalties if it's level, and a singles match for each pair of tennis players. The stronger lineup usually wins, but upsets happen; positions decide who gets the credit, not who wins. Every card gets a box score line and a grade out of 10. Against the AI its lineup is rated to match yours, so it's a true 50/50. Your <b>game rating</b> starts at 1,000 and moves after every game (up to 32 points against a player, 8 against the AI), and Leaders ranks everyone by it. The games are made up for fun, not predictions of real games.</p>
+    <h3 id="h-db">The Database</h3>
+    <p><b>Database</b> (in the top chips, the bottom bar and More) is for looking things up. Pick a league, then: <b>Seasons</b> rebuilds the standings and results of any season we have; <b>Teams</b> shows a team's record season by season, its best and worst years, biggest wins and longest streaks, and its record against every opponent; <b>Head to head</b> compares any two teams, every meeting included; <b>Records</b> has the league's highest-scoring games, biggest blowouts, best seasons and longest streaks; <b>Players</b> has this season's leaders and every rostered player. The <b>All-time greats</b> and <b>Great moments</b> lists cover every sport. How far back each league goes depends on the data: NFL since 1999, Premier League since 2017, college football since 2018, college basketball since 2019 and the NBA, NHL and MLB since 2021, with tennis ratings from 2012.</p>
     <h3 id="h-comets">Comets</h3>
     <p><b>Comets</b> (in the top chips and in More) has articles and takes from Cosmo Sports, written for everyone who uses the app. The newest one also shows on Today, and with notifications on you'll hear when a new one is published (turn that off in Settings). Share any article with its link.</p>
     <h3 id="h-alerts" class="webonly">Alerts and the morning briefing</h3>
@@ -3347,11 +3354,12 @@ function renderSettings(){
   document.querySelectorAll("[data-vkind]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.vkind === voiceKind()); b.hidden = b.dataset.vkind !== "device" && !ALERTS_URL; });
   ["#voiceRow", "#voiceRow2"].forEach(id => { const r = $(id); if (r) r.hidden = !canListen(); });
   $("#startSel").value = lsGet("startSport", "");
-  { const gate = typeof GATE_ON !== "undefined" && GATE_ON, on = gate && !!czKey(); $("#acctRow").hidden = !gate; $("#acctIn").hidden = on; $("#acctOut").hidden = !on; $("#acctDel").hidden = !on;
-    $("#acctSummary").textContent = !on ? "Not signed in. Sign in for Cosmic and to keep your teams and settings on every device." : CZ.me ? `Signed in as ${CZ.me.name}${CZ.me.passkey ? " with a passkey" : ""}` : "Signed in";
+  { const gate = typeof GATE_ON !== "undefined" && GATE_ON, on = gate && !!czKey(); $("#acctRow").hidden = !gate; $("#acctIn").hidden = on; $("#acctOut").hidden = !on; $("#acctDel").hidden = !on; $("#acctExp").hidden = !on;
+    $("#acctSummary").textContent = !on ? "Not signed in. Sign in to keep your teams, picks and settings on every device." : CZ.me ? `Signed in as ${CZ.me.name}${CZ.me.passkey ? " with a passkey" : ""}` : "Signed in";
     $("#acctIn").onclick = () => { $("#settingsDlg").close(); openSignIn(); };
     $("#acctOut").onclick = async () => { if (!confirm("Sign out of Cosmo Sports on this device? Your account stays saved; sign back in any time with your passkey.")) return; $("#settingsDlg").close(); await czSignOut(); };
-    $("#acctDel").onclick = () => { $("#settingsDlg").close(); czDeleteAccount(); }; }
+    $("#acctDel").onclick = () => { $("#settingsDlg").close(); czDeleteAccount(); };
+    $("#acctExp").onclick = () => czExportData(); }
   const nf = Object.values(FAV).reduce((n, a) => n + a.length, 0); $("#favSummary").textContent = nf ? `${nf} team${nf === 1 ? "" : "s"} followed` : "No teams yet";
   document.querySelectorAll("[data-oddsfmt]").forEach(b => b.setAttribute("aria-pressed", b.dataset.oddsfmt === SET.odds));
   $("#verInfo").textContent = TENNIS_READY ? `Tennis ratings through ${fmtDate(T().data_through)}` : `Team ratings updated nightly`;
@@ -3817,21 +3825,27 @@ const recStr = t => t.w == null ? "—" : SPORT === "epl" ? `${t.w}-${t.d}-${t.l
 const SCROLLS = {}, isPhone = () => matchMedia("(max-width:760px)").matches;
 // true makes the site Cosmic only (every route opens Cosmic, and the scores, predictions and team sections are hidden)
 const COSMIC_ONLY = false;
+// Cosmic (cards, coins, betting, packs, the Market and Cosmic Games) is switched off: its routes lead to Today and its
+// entry points are hidden. Accounts stay, for your teams, picks and settings. Its code and the service's records are kept.
+const COSMIC_OFF = true;
+if (COSMIC_OFF) document.body.classList.add("no-cosmic");
 if (COSMIC_ONLY) document.body.classList.add("cosmic-only");
 function setSport(sp){
   if (COSMIC_ONLY) sp = "cosmic";
+  if (COSMIC_OFF && sp === "cosmic") sp = "universe";
   if (SPORT !== sp){ SCROLLS[SPORT] = window.scrollY; requestAnimationFrame(() => setTimeout(() => window.scrollTo({ top: SCROLLS[sp] || 0 }), 0)); }
-  { const strip = $("#lgStrip"); if (strip){ strip.hidden = !(sp === "tennis" || (SPORTS.leagues[sp] && !["universe", "following", "play", "comets", "record", "cosmic"].includes(sp)));
+  { const strip = $("#lgStrip"); if (strip){ strip.hidden = !(sp === "tennis" || (SPORTS.leagues[sp] && !["universe", "following", "play", "comets", "record", "cosmic", "db"].includes(sp)));
     const on = strip.querySelector(`[data-sport="${sp}"]`); if (on && !strip.hidden && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" }); } }
   SPORT = sp; lsSet("sport", sp); document.body.dataset.sport = sp; if (sp === "tennis") lsSet("lastLeague", "tennis"); setTimeout(navMark, 0);
   document.querySelectorAll("[data-sport]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sport === sp));
-  const tennis = sp === "tennis", follow = sp === "following", uni = sp === "universe", play = sp === "play", comets = sp === "comets", record = sp === "record", cosmic = sp === "cosmic";
-  $("#tennisView").hidden = !tennis; $("#teamView").hidden = tennis || follow || uni || play || comets || record || cosmic; $("#followView").hidden = !follow; $("#uniView").hidden = !uni; $("#playView").hidden = !play; $("#cometsView").hidden = !comets; $("#recordView").hidden = !record; $("#cosmicView").hidden = !cosmic; $("#tourSeg").hidden = !tennis; $("#asof").hidden = !tennis; $("#openLive").hidden = !tennis;
+  const tennis = sp === "tennis", follow = sp === "following", uni = sp === "universe", play = sp === "play", comets = sp === "comets", record = sp === "record", cosmic = sp === "cosmic", dbv = sp === "db";
+  $("#tennisView").hidden = !tennis; $("#teamView").hidden = tennis || follow || uni || play || comets || record || cosmic || dbv; $("#dbView").hidden = !dbv; $("#followView").hidden = !follow; $("#uniView").hidden = !uni; $("#playView").hidden = !play; $("#cometsView").hidden = !comets; $("#recordView").hidden = !record; $("#cosmicView").hidden = !cosmic; $("#tourSeg").hidden = !tennis; $("#asof").hidden = !tennis; $("#openLive").hidden = !tennis;
   clearInterval(sbTimer); sbTimer = null;
   if (tennis){ document.body.dataset.surface = st.surface;
     if (!TENNIS_READY){ if (!$("#tennisLoad")) $("#tennisView").insertAdjacentHTML("afterbegin", `<div id="tennisLoad" class="teamnote" role="status">Loading tennis ratings…</div>`); loadTennis().catch(() => {}); }
     return; }
-  materialize(tennis ? $("#tennisView") : follow ? $("#followView") : uni ? $("#uniView") : play ? $("#playView") : comets ? $("#cometsView") : record ? $("#recordView") : cosmic ? $("#cosmicView") : $("#teamView"));
+  materialize(tennis ? $("#tennisView") : follow ? $("#followView") : uni ? $("#uniView") : play ? $("#playView") : comets ? $("#cometsView") : record ? $("#recordView") : cosmic ? $("#cosmicView") : dbv ? $("#dbView") : $("#teamView"));
+  if (dbv){ document.body.dataset.surface = "Hard"; drawDb(); dbLoad(); return; }
   if (cosmic){ document.body.dataset.surface = "Hard"; drawCosmic(); czLoad(["me", "board", "vault", "lb", "trades", "bat"]); if (HOSTED) sbTimer = setInterval(() => czLoad(CZ.tab === "lb" ? ["lb", "me"] : ["me"]), 60000); return; }
   if (record){ document.body.dataset.surface = "Hard"; drawTrack(); loadTrack(); if (HOSTED) sbTimer = setInterval(() => loadTrack(), 180000); return; }
   if (comets){ document.body.dataset.surface = "Hard"; drawComets(); loadComets(); return; }
@@ -5249,7 +5263,7 @@ async function openTeam(lg, id){
   const rated = LG_TEAMS(lg).find(x => tkey(x.name) === tkey(t.name)), rank = rated ? LG_TEAMS(lg).indexOf(rated) + 1 : null;
   const tabs = [["schedule", "Schedule"], ["roster", "Roster"], ["news", "News"]];
   body.innerHTML = `<header class="thd" style="--tc:${esc(col)}"><button class="xbtn" id="tClose" aria-label="Close">✕</button>
-      <div class="tid">${logoChip(t, "xl", lg)}<div><h2>${esc(t.name)}</h2><p>${esc((teamShielded(lg, t.name) ? ["Record hidden by the spoiler shield"] : [t.record, t.standing]).filter(Boolean).join(" · "))}</p>${rank ? `<p class="trank">Cosmo rating: #${rank} in ${esc(isCollege(lg) ? "Cosmo's top 100" : LEAGUE_LABEL[lg])}</p>` : ""}</div></div>
+      <div class="tid">${logoChip(t, "xl", lg)}<div><h2>${esc(t.name)}</h2><p>${esc((teamShielded(lg, t.name) ? ["Record hidden by the spoiler shield"] : [t.record, t.standing]).filter(Boolean).join(" · "))}</p>${rank ? `<p class="trank">Cosmo rating: #${rank} in ${esc(isCollege(lg) ? "Cosmo's top 100" : LEAGUE_LABEL[lg])}</p>` : ""}<button type="button" class="linkbtn tdblink" data-team2db="${esc(lg)}|${esc(t.name)}">📚 History in the Database</button></div></div>
       <div class="tacts"><button class="btn" id="tFav" type="button" aria-pressed="${fav}">${fav ? "★ Following" : "☆ Follow"}</button><button class="btn" id="tShare" type="button">Share</button>${t.games.some(x => x.state === "pre") ? `<button class="btn" id="tCal" type="button">Add games to calendar</button>` : ""}</div>
       ${next || last ? `<div class="tnext">${last ? `<div><small>Last game</small>${gameLine(last, lg, teamShielded(lg, t.name))}</div>` : ""}${next ? `<div><small>${next.state === "in" ? "Live now" : "Next game"}</small>${gameLine(next, lg, teamShielded(lg, t.name))}</div>` : ""}</div>` : ""}</header>
     <div class="pbar ttabs"><span class="gtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-tt2="${k}" aria-selected="${TTAB === k}">${l}</button>`).join("")}</span></div>
@@ -5909,6 +5923,7 @@ function czAnimBal(){
 }
 // open one of Cosmic's sections (from its tab strip, the bottom bar or More) and load what it shows
 function czGoTab(k){
+  if (COSMIC_OFF) return setSport("universe");
   CZ.tab = k; lsSet("cz-tab", k); if (SPORT !== "cosmic") setSport("cosmic"); drawCosmic(); navMark();
   czLoad(k === "home" ? ["me", "board", "lb", "market", "trades", "bat", "rookies"] : k === "battle" ? ["bat", "me", "lb"] : k === "bet" ? ["board", "me"] : k === "lb" ? ["lb", "me"] : k === "trades" ? ["trades", "me"] : k === "market" ? ["market", "vault", "me"] : k === "packs" ? ["vault", "me", "teampacks", "drops", "grails"] : ["check", "coll"].includes(k) ? ["vault", "me"] : ["me", "board"]);
 }
@@ -6075,17 +6090,17 @@ function czAuthHtml(){
   const P = CZ.pk || (CZ.pk = {}), last = lsGet("cz-lastname", ""), tab = P.tab || (last ? "in" : "new");
   const tabs = `<div class="czauthtabs" role="tablist">${[["new", "Create account"], ["in", "Sign in"]].map(([k, l]) => `<button type="button" role="tab" data-czauth="${k}" aria-selected="${tab === k}">${l}</button>`).join("")}</div>`;
   const body = tab === "new"
-    ? `<p class="sub">Free. Pick a name for the leaderboards, then create your passkey with Face ID, your fingerprint or your device's passcode. No email and no password. You start with ${czAmt(1000)} plus a free pack.</p>
-      <form data-czpk="new" class="czjf"><input class="field" name="name" maxlength="20" placeholder="Your name" autocomplete="nickname" value="${esc(P.name || "")}" required><button class="btn primary" type="submit">${czPkIcon()}Create account</button><label class="czage"><input type="checkbox" name="adult" required> I'm 18 or older. Cosmic has play-money betting and card packs, so it's for adults.</label></form>`
-    : `<p class="sub">Sign in with your passkey: Face ID, your fingerprint or your passcode. Your coins, cards and teams come right back.</p>
+    ? `<p class="sub">Free. Pick a name, then create your passkey with Face ID, your fingerprint or your device's passcode. No email and no password.</p>
+      <form data-czpk="new" class="czjf"><input class="field" name="name" maxlength="20" placeholder="Your name" autocomplete="nickname" value="${esc(P.name || "")}" required><button class="btn primary" type="submit">${czPkIcon()}Create account</button></form>`
+    : `<p class="sub">Sign in with your passkey: Face ID, your fingerprint or your passcode. Your teams, picks and settings come right back.</p>
       <button type="button" class="btn primary czpkbtn" data-czpk="login">${czPkIcon()}Sign in with a passkey</button>`;
   return `<section class="card czjoin czauth"><h2>${tab === "new" ? "Create your account" : last ? `Welcome back, ${esc(last)}` : "Sign in"}</h2>${tabs}${body}
-    <p class="czerr" id="czPkErr" role="alert">${esc(P.err || "")}</p><p class="sub" style="margin:10px 0 0;font-size:.8rem">Have a Cosmic account key? <button type="button" class="linkbtn" data-cz="usekey">Use it here</button>.</p></section>`;
+    <p class="czerr" id="czPkErr" role="alert">${esc(P.err || "")}</p><p class="sub" style="margin:10px 0 0;font-size:.8rem">Have an account key? <button type="button" class="linkbtn" data-cz="usekey">Use it here</button>.</p></section>`;
 }
 function czJoinHtml(){
   const P = CZ.pk || {};
   return `<section class="card czjoin"><h2>Join Cosmic</h2><p class="sub">This browser can't make passkeys. You can still play: pick a name and your account is kept by its account key on this device. No email, nothing personal.</p>
-    <form data-czform="join" class="czjf"><input class="field" name="name" maxlength="20" placeholder="Your name" autocomplete="nickname" required><button class="btn primary" type="submit">Start with 1,000 coins</button><label class="czage"><input type="checkbox" name="adult" required> I'm 18 or older. Cosmic has play-money betting and card packs, so it's for adults.</label></form>
+    <form data-czform="join" class="czjf"><input class="field" name="name" maxlength="20" placeholder="Your name" autocomplete="nickname" required><button class="btn primary" type="submit">Start with 1,000 coins</button></form>
     <p class="sub" style="margin:10px 0 0">Until you add a passkey from a phone or computer that supports them, this account stays off the leaderboards and can't collect cards or report players. Save your account key (Cosmic, Account key) so you don't lose it.</p>
     <p class="czerr" id="czPkErr" role="alert">${esc(P.err || "")}</p>
     <p class="sub" style="margin:10px 0 0">Already playing on another device? <button type="button" class="linkbtn" data-cz="usekey">Use your Cosmic key</button></p></section>`;
@@ -6285,11 +6300,15 @@ function drawGate(){
   if (!need){ if (GATE.open || !g.hidden){ g.hidden = true; GATE.open = false; GATE.sig = ""; } if (CZ.me) GATE.want = false; if (GATE.after){ const f = GATE.after; GATE.after = null; f(); } return; }
   const P = CZ.pk || {}, link = !!CZ.me, pk = czPkSupported(), sig = `${link}|${pk}|${P.err || ""}`;
   g.hidden = false; GATE.open = true; if (sig === GATE.sig) return; GATE.sig = sig;
-  $("#gateBody").innerHTML = `<button type="button" class="gate-x" id="gateClose" aria-label="Close">Not now</button><div class="gate-brand"><img src="icon-192.png" alt="" width="84" height="84"><h1 id="gateTitle">Cosmo Sports</h1><p>${link ? "One quick step to keep your account safe." : "Sign in or create a free account to play Cosmic and keep your teams and settings on every device. Scores and predictions work without one."}</p></div>
-    ${link ? "" : `${lsGet("cz-ref", null) ? `<p class="gate-inv">A friend invited you: you'll both get 500 bonus coins when you join.</p>` : ""}<ul class="gate-perks"><li>📈 Live scores, predictions and the model's track record for every league</li><li>🪐 Cosmic: free play coins, bets and limited-edition cards, down to 1 of 1</li><li>☁️ Your teams, cards and settings saved to your account on every device</li></ul>`}
+  $("#gateBody").innerHTML = `<button type="button" class="gate-x" id="gateClose" aria-label="Close">Not now</button><div class="gate-brand"><img src="icon-192.png" alt="" width="84" height="84"><h1 id="gateTitle">Cosmo Sports</h1><p>${link ? "One quick step to keep your account safe." : "Sign in or create a free account to keep your teams, picks and settings on every device. Scores, predictions and the Database work without one."}</p></div>
+    ${link ? "" : `${lsGet("cz-ref", null) ? `<p class="gate-inv">A friend invited you: you'll both get 500 bonus coins when you join.</p>` : ""}<ul class="gate-perks"><li>📈 Live scores, predictions and the model's track record for every league</li><li>📚 The Database: past seasons, team histories, head-to-head records and players</li><li>☁️ Your teams, picks and settings saved to your account on every device</li></ul>`}
     <div id="instGate">${installCardHtml("gate")}</div>
     ${pk ? czPkHtml(link) : czJoinHtml()}<p class="sub" style="text-align:center;margin-top:14px;font-size:.8rem">Free. No email, no password: you sign in with a passkey. By creating an account you agree to the <a href="terms.html">Terms of Use</a>. <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></p>`;
   czBind($("#gateBody")); czPkBind($("#gateBody")); bindInstall($("#gateBody")); $("#gateClose").onclick = closeSignIn;
+}
+// everything saved for your account, as a file (Settings › Account, and the foot of Cosmic)
+async function czExportData(){
+  try { const d = await czApi("/export"); await saveBlob(new Blob([JSON.stringify(d, null, 2)], { type: "application/json" }), `cosmo-sports-${((CZ.me && CZ.me.name) || "account").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${new Date().toISOString().slice(0, 10)}.json`); toast("Your data is saved"); } catch (e) { toast(e.message); }
 }
 function gateStart(){
   if (!GATE_ON){ GATE.after && GATE.after(); GATE.after = null; return; }
@@ -6301,7 +6320,7 @@ function gateStart(){
 // listings, saved teams and settings are erased, and the name is freed
 async function czDeleteAccount(){
   const name = CZ.me ? CZ.me.name : "your account";
-  const v = prompt(`Delete ${name} for good? Your coins, cards, bets, market listings and saved teams and settings are erased, and your cards go back into packs. This can't be undone.\n\nType DELETE to confirm.`);
+  const v = prompt(`Delete ${name} for good? ${COSMIC_OFF ? "Your saved teams, picks and settings are erased" : "Your coins, cards, bets, market listings and saved teams and settings are erased, and your cards go back into packs"}. This can't be undone.\n\nType DELETE to confirm.`);
   if (v == null) return; if (v.trim().toUpperCase() !== "DELETE"){ toast("Not deleted. Type DELETE to confirm."); return; }
   try { await czApi("/delete", { confirm: "DELETE" }); } catch (e) { toast(e.message); return; }
   lsSet("cz-auth", ""); lsSet("cz-synced", ""); lsSet("cz-lastname", ""); CZ.me = null; CZ.syncOn = false; CZ.pk = {}; drawCosmic(); drawGate();
@@ -7351,7 +7370,7 @@ function czBind(el){
     if (k === "signout"){ if (!confirm("Sign out of Cosmo Sports on this device? Your account stays saved; sign back in any time with your passkey.")) return; await czSignOut(); return; }
     if (k === "signoutall"){ if (!confirm("Sign out everywhere? Every phone and computer signed in to your account, this one included, is signed out, and any copy of your account key stops working. Sign back in with your passkey.")) return; await czSignOut(true); toast("Signed out everywhere"); return; }
     if (k === "inbox"){ czInbox(); return; }
-    if (k === "export"){ try { const d = await czApi("/export"); await saveBlob(new Blob([JSON.stringify(d, null, 2)], { type: "application/json" }), `cosmic-${(CZ.me.name || "account").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${new Date().toISOString().slice(0, 10)}.json`); toast("Your Cosmic data is saved"); } catch (e) { toast(e.message); } return; }
+    if (k === "export"){ czExportData(); return; }
     if (k === "owner"){                                               // the site owner's testing switch, unlocked with the Comets writer key
       let key = cmKey();
       if (!key && !CZ.me.tester){ key = (prompt("Owner only: paste your owner key (the COMETS_KEY you set up for Comets) to give this account unlimited coins for testing.") || "").trim(); if (!key) return; }
@@ -7815,12 +7834,12 @@ function maybeOnboard(force){
   drawOnb(); $("#onbDlg").showModal();
 }
 // a one-time look at what's new, for people who already use the app (new people get the welcome tour instead)
-const NEW_V = "2026-09-games2";
+const NEW_V = "2026-12-database1";
 function maybeWhatsNew(){
   if (lsGet("seen-new", "") === NEW_V) return; if ((!lsGet("onboarded", false) && !czKey()) || navigator.webdriver || !HOSTED){ lsSet("seen-new", NEW_V); return; }
   lsSet("seen-new", NEW_V); setTimeout(() => { if (!document.querySelector("dialog[open]")) $("#newDlg").showModal(); }, 900);
 }
-$("#newDlg").addEventListener("click", e => { const b = e.target.closest("[data-new]"); if (e.target.id === "newDlg" || b) $("#newDlg").close(); if (b && b.dataset.new === "play") czGoTab("battle"); });
+$("#newDlg").addEventListener("click", e => { const b = e.target.closest("[data-new]"); if (e.target.id === "newDlg" || b) $("#newDlg").close(); if (b && b.dataset.new === "db") setSport("db"); });
 // offline: say so, and quietly refresh when the connection comes back
 (() => { const bar = $("#offBar"), set = () => { bar.hidden = navigator.onLine !== false; document.body.classList.toggle("offline", !bar.hidden); };
   addEventListener("offline", set); addEventListener("online", () => { set(); toast("Back online"); try { if (SPORT === "cosmic") czLoad(["me"]); else if (SPORT === "universe" || SPORT === "play") loadUniverse(); else if (SPORT !== "tennis" && SPORT !== "following") loadScoreboard(true); } catch {} }); set(); })();
@@ -8152,7 +8171,7 @@ function onThisDayHtml(){
   const row = x => { const d = dist(x), when = d === 0 ? `Today, ${y - x[1]} years ago` : `${d > 0 ? "In " + d + " day" + (d === 1 ? "" : "s") : -d + " day" + (d === -1 ? "" : "s") + " ago"} · ${md(x).toLocaleDateString([], { month: "short", day: "numeric" })}, ${x[1]}`;
     return `<div class="otd"><span class="otdlg">${esc(LG_NAME[x[2]] || x[2].toUpperCase())}</span><b>${esc(x[3])}</b><small>${esc(x[4])}</small><em>${esc(when)}</em></div>`; };
   const L = [...today, ...near, ...next];
-  return L.length ? `<section class="usec otdsec"><h3>${today.length ? "On this day" : "This week in sports history"}</h3>${L.map(row).join("")}<p class="otdnote">Each of these is an Iconic Moment card in Cosmic, a single 1 of 1.</p></section>` : "";
+  return L.length ? `<section class="usec otdsec"><h3>${today.length ? "On this day" : "This week in sports history"}</h3>${L.map(row).join("")}<p class="otdnote">More in the Database: <button type="button" class="linkbtn" data-go2db="moments">the greatest moments in sports</button>.</p></section>` : "";
 }
 function drawUniverse(){
   const el = $("#uniView"); if (!el) return;
@@ -8377,6 +8396,7 @@ document.addEventListener("pointerdown", e => {
 function refreshView(){
   try {
     if (SPORT === "universe" || SPORT === "play") return loadUniverse();
+    if (SPORT === "db") return dbLoad();
     if (SPORT === "cosmic") return czLoad(CZ.tab === "battle" ? ["bat", "me"] : CZ.tab === "lb" ? ["lb", "me"] : ["me", "board", "lb"]);
     if (SPORT === "following") return renderFollowing();
     if (SPORT === "record") return loadTrack(true);
@@ -8388,6 +8408,265 @@ function refreshView(){
     setTT(TT);
   } catch (e) { console.warn(e); }
 }
+/* ================= The Database: past seasons, team histories, head to head, records, players =================
+   Built nightly by db_build.py into db/*.json, one file per league, loaded when you open it. Standings, histories,
+   head-to-head records, records and streaks are worked out here from every game. */
+const DB = { meta: null, L: {}, P: null, G: null, err: null, lg: lsGet("db-lg", "nfl"), tab: lsGet("db-tab", "seasons"), season: null, team: null, a: null, b: null,
+  q: "", pq: "", pg: null, psort: null, tour: "atp", gsport: "all", tsort: null, sq: "", show: 100 };
+const DB_LGS = [["nfl", "NFL", "🏈"], ["nba", "NBA", "🏀"], ["mlb", "MLB", "⚾"], ["nhl", "NHL", "🏒"], ["epl", "EPL", "⚽"], ["cfb", "CFB", "🏈"], ["cbb", "CBB", "🏀"], ["tennis", "Tennis", "🎾"], ["greats", "All-time", "🏛️"]];
+const DB_TABS = [["seasons", "Seasons"], ["teams", "Teams"], ["h2h", "Head to head"], ["records", "Records"], ["players", "Players"]];
+const DB_POST = 1, DB_OT = 2, DB_NEUTRAL = 4;
+const dbIsLeague = lg => !["tennis", "greats"].includes(lg);
+const dbSoccer = lg => lg === "epl";
+async function dbGet(f){ const r = await fetch(`db/${f}?v=${encodeURIComponent(DB.meta ? DB.meta.built : String(Date.now()).slice(0, 7))}`); if (!r.ok) throw new Error(`The database isn't available right now (${r.status}).`); return r.json(); }
+async function dbLoad(){
+  DB.err = null;
+  try {
+    if (!DB.meta) DB.meta = await dbGet("meta.json");
+    const lg = DB.lg;
+    if ((lg === "tennis" || (dbIsLeague(lg) && DB.tab === "players")) && !DB.P) DB.P = await dbGet("players.json");
+    if (lg === "greats" && !DB.G) DB.G = await dbGet("greats.json");
+    if (dbIsLeague(lg) && !DB.L[lg] && DB.meta.leagues[lg]) DB.L[lg] = dbPrep(await dbGet(lg + ".json"));
+  } catch (e) { DB.err = e.message || String(e); }
+  if (SPORT === "db") drawDb();
+}
+function dbPrep(d){
+  d.canon = n => (d.franchise && d.franchise[n]) || n;
+  d.franchises = [...new Set(d.teams.map(d.canon))].sort((a, b) => a.localeCompare(b));
+  // a team named the way the rest of the app names it ("Sunderland AFC", "Hull City AFC") finds its database name
+  d.find = name => { if (!name) return null; if (d.franchises.includes(name)) return name; const k = tkey(d.canon(name)); return d.franchises.find(t => tkey(t) === k) || d.franchises.find(t => tkey(t).startsWith(k + " ") || k.startsWith(tkey(t) + " ")) || null; };
+  return d;
+}
+const dbDate = n => { const s = String(n); return new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8)); };
+const dbDay = n => dbDate(n).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+const dbPct = (w, l, t) => w + l + t ? (w + t / 2) / (w + l + t) : 0;
+const dbPctTxt = p => p.toFixed(3).replace(/^0/, "");
+const dbRec = (r, soccer) => soccer ? `${r.w}-${r.t}-${r.l}` : `${r.w}-${r.l}${r.t ? "-" + r.t : ""}`;
+const dbPoss = n => esc(n) + (/s$/i.test(n) ? "'" : "'s");
+const dbTeamBtn = (name, label) => `<button type="button" class="linkbtn dbteam" data-dbteam="${esc(name)}">${esc(label || name)}</button>`;
+// a game from one side: did they win, what was the score
+function dbSide(D, g, team){ const home = D.canon(D.teams[g[2]]) === team, us = home ? g[4] : g[5], them = home ? g[5] : g[4];
+  return { home, us, them, opp: D.canon(D.teams[home ? g[3] : g[2]]), oppRaw: D.teams[home ? g[3] : g[2]], res: us > them ? "W" : us < them ? "L" : "T" }; }
+// win-loss records for a set of games, keyed by team (franchise names unless raw)
+function dbRecords(D, games, raw){
+  const T = new Map(), get = n => { let r = T.get(n); if (!r) { r = { team: n, w: 0, l: 0, t: 0, pf: 0, pa: 0, hw: 0, hl: 0, aw: 0, al: 0, last: [] }; T.set(n, r); } return r; };
+  for (const g of games) {
+    const h = raw ? D.teams[g[2]] : D.canon(D.teams[g[2]]), a = raw ? D.teams[g[3]] : D.canon(D.teams[g[3]]), H = get(h), A = get(a);
+    H.pf += g[4]; H.pa += g[5]; A.pf += g[5]; A.pa += g[4];
+    if (g[4] > g[5]) { H.w++; A.l++; H.hw++; A.al++; H.last.push("W"); A.last.push("L"); }
+    else if (g[4] < g[5]) { H.l++; A.w++; H.hl++; A.aw++; H.last.push("L"); A.last.push("W"); }
+    else { H.t++; A.t++; H.last.push("T"); A.last.push("T"); }
+  }
+  for (const r of T.values()) { r.pct = dbPct(r.w, r.l, r.t); r.pts = r.w * 3 + r.t; r.gp = r.w + r.l + r.t;
+    let s = 0; const x = r.last[r.last.length - 1]; for (let i = r.last.length - 1; i >= 0 && r.last[i] === x; i--) s++; r.streak = x ? x + s : ""; }
+  return [...T.values()];
+}
+// the longest run of one result for every team, through all games in order
+function dbStreaks(D, want){
+  const cur = new Map(), best = [];
+  for (const g of D.g) for (const side of [2, 3]) {
+    const t = D.canon(D.teams[g[side]]), us = side === 2 ? g[4] : g[5], them = side === 2 ? g[5] : g[4], res = us > them ? "W" : us < them ? "L" : "T";
+    let c = cur.get(t);
+    if (res === want) { if (!c) { c = { team: t, n: 0, from: g[1], fromS: g[0] }; cur.set(t, c); } c.n++; c.to = g[1]; c.toS = g[0]; }
+    else if (c) { best.push(c); cur.delete(t); }
+  }
+  for (const c of cur.values()) best.push({ ...c, live: true });
+  return best.sort((a, b) => b.n - a.n).slice(0, 10);
+}
+function dbTeamOpts(D){ return `<datalist id="dbTeams">${D.franchises.map(t => `<option value="${esc(t)}">`).join("")}</datalist>`; }
+const dbSince = lg => { const m = DB.meta && DB.meta.leagues[lg]; return m ? `${m.games.toLocaleString()} games, ${m.since} to ${m.seasons[m.seasons.length - 1]}` : ""; };
+function dbGameRow(D, g, team){
+  const h = D.teams[g[2]], a = D.teams[g[3]], tags = [g[6] & DB_POST ? "Postseason" : "", g[6] & DB_OT ? "OT" : "", g[6] & DB_NEUTRAL ? "Neutral site" : ""].filter(Boolean).join(" · ");
+  const sp = g.length > 7 && (g[7] >= 0 || g[8] >= 0) ? `<small class="dbsp">${D.lg === "nfl" ? "QBs" : "Starters"}: ${esc(D.people[g[8]] || "?")} / ${esc(D.people[g[7]] || "?")}</small>` : "";
+  const res = team ? dbSide(D, g, team).res : "";
+  return `<tr>${team ? `<td class="dbres r${res}">${res}</td>` : ""}<td>${esc(dbDay(g[1]))}</td><td class="dbm">${dbTeamBtn(D.canon(a), a)} <b>${g[5]}</b><span> at </span>${dbTeamBtn(D.canon(h), h)} <b>${g[4]}</b>${sp}</td><td class="dbtag">${esc(tags)}</td></tr>`;
+}
+function dbSeasons(D){
+  const n = D.seasons.length, si = DB.season != null && DB.season < n ? DB.season : n - 1, soccer = dbSoccer(D.lg);
+  const games = D.g.filter(g => g[0] === si), reg = games.filter(g => !(g[6] & DB_POST)), post = games.filter(g => g[6] & DB_POST);
+  let rows = dbRecords(D, reg, true).sort((a, b) => soccer ? b.pts - a.pts || (b.pf - b.pa) - (a.pf - a.pa) || b.pf - a.pf : b.pct - a.pct || b.w - a.w || (b.pf - b.pa) - (a.pf - a.pa));
+  const total = rows.length, q = tkey(DB.sq);
+  if (q) rows = rows.filter(r => tkey(r.team).includes(q));
+  const big = total > 60, shown = big && !q ? rows.slice(0, DB.show) : rows;
+  const pf = { nfl: "PF", cfb: "PF", nba: "PF", cbb: "PF", mlb: "RS", nhl: "GF", epl: "GF" }[D.lg], pa = { mlb: "RA", nhl: "GA", epl: "GA" }[D.lg] || "PA";
+  const last = n - 1 === si && DB.meta.leagues[D.lg] ? "" : "";
+  return `<div class="dbbar"><label>Season <select class="field" data-dbseason>${D.seasons.map((s, i) => `<option value="${i}" ${i === si ? "selected" : ""}>${esc(s)}</option>`).join("")}</select></label>
+      ${big ? `<input class="field" type="search" data-dbsq placeholder="Find a team" value="${esc(DB.sq)}" aria-label="Find a team">` : ""}</div>
+    <section class="card tableCard"><h3 class="sgname">${esc(D.seasons[si])} regular season${si === n - 1 ? " (so far)" : ""} <small>${reg.length.toLocaleString()} games${big ? `, ${total.toLocaleString()} teams` : ""}</small></h3>
+      <div class="scroll"><table class="rank dbt"><thead><tr><th>#</th><th>Team</th>${soccer ? "<th>W</th><th>D</th><th>L</th><th>Pts</th>" : `<th>W</th><th>L</th>${rows.some(r => r.t) ? "<th>T</th>" : ""}<th>Pct</th>`}<th>${pf}</th><th>${pa}</th><th>Diff</th><th>Home</th><th>Away</th><th>Streak</th></tr></thead>
+      <tbody>${shown.map((r, i) => `<tr><td>${i + 1}</td><td>${dbTeamBtn(D.canon(r.team), r.team)}</td>${soccer ? `<td>${r.w}</td><td>${r.t}</td><td>${r.l}</td><td><b>${r.pts}</b></td>` : `<td>${r.w}</td><td>${r.l}</td>${rows.some(x => x.t) ? `<td>${r.t}</td>` : ""}<td><b>${dbPctTxt(r.pct)}</b></td>`}<td>${r.pf.toLocaleString()}</td><td>${r.pa.toLocaleString()}</td><td class="${r.pf >= r.pa ? "pos" : "neg"}">${r.pf - r.pa > 0 ? "+" : ""}${(r.pf - r.pa).toLocaleString()}</td><td>${r.hw}-${r.hl}</td><td>${r.aw}-${r.al}</td><td>${r.streak}</td></tr>`).join("")}</tbody></table></div>
+      ${big && !q && rows.length > shown.length ? `<button type="button" class="btn dbmore" data-dbmore>Show ${Math.min(100, rows.length - shown.length)} more</button>` : ""}</section>
+    ${post.length ? `<section class="card tableCard"><h3 class="sgname">${esc(D.seasons[si])} postseason <small>${post.length} games</small></h3><div class="scroll"><table class="dbgames">${post.slice().reverse().map(g => dbGameRow(D, g)).join("")}</table></div></section>` : ""}`;
+}
+function dbTeam(D){
+  const team = D.find(DB.team);
+  const pick = `<div class="dbbar">${dbTeamOpts(D)}<input class="field" list="dbTeams" data-dbpick="team" placeholder="Type a team name" value="${esc(team || "")}" aria-label="Team"></div>`;
+  if (!team) return pick + `<div class="dbgrid">${D.franchises.slice(0, D.franchises.length > 60 ? 0 : 60).map(t => `<button type="button" class="dbtile" data-dbteam="${esc(t)}">${esc(t)}</button>`).join("")}</div>${D.franchises.length > 60 ? `<p class="sub">${D.franchises.length.toLocaleString()} teams: type a name above.</p>` : ""}`;
+  const mine = D.g.filter(g => D.canon(D.teams[g[2]]) === team || D.canon(D.teams[g[3]]) === team), soccer = dbSoccer(D.lg);
+  const all = dbRecords(D, mine).find(r => r.team === team) || { w: 0, l: 0, t: 0, pf: 0, pa: 0, gp: 0 };
+  const bySeason = D.seasons.map((s, i) => { const gs = mine.filter(g => g[0] === i); if (!gs.length) return null;
+    const reg = dbRecords(D, gs.filter(g => !(g[6] & DB_POST))).find(r => r.team === team), post = dbRecords(D, gs.filter(g => g[6] & DB_POST)).find(r => r.team === team);
+    const names = [...new Set(gs.map(g => D.canon(D.teams[g[2]]) === team ? D.teams[g[2]] : D.teams[g[3]]))];
+    return { i, s, reg, post, name: names[0] }; }).filter(Boolean);
+  const full = bySeason.filter(x => x.reg && x.reg.gp >= Math.max(3, Math.max(...bySeason.map(y => y.reg ? y.reg.gp : 0)) * .5));
+  const best = full.slice().sort((a, b) => (soccer ? b.reg.pts / b.reg.gp - a.reg.pts / a.reg.gp : b.reg.pct - a.reg.pct))[0], worst = full.slice().sort((a, b) => (soccer ? a.reg.pts / a.reg.gp - b.reg.pts / b.reg.gp : a.reg.pct - b.reg.pct))[0];
+  const sides = mine.map(g => ({ g, ...dbSide(D, g, team) })), wins = sides.filter(x => x.res === "W").sort((a, b) => (b.us - b.them) - (a.us - a.them)), losses = sides.filter(x => x.res === "L").sort((a, b) => (b.them - b.us) - (a.them - a.us));
+  const streak = want => { let c = 0, b = null, from = null; for (const x of sides) { if (x.res === want) { c++; if (c === 1) from = x.g[1]; if (!b || c > b.n) b = { n: c, from, to: x.g[1] }; } else c = 0; } return b; };
+  const ws = streak("W"), ls = streak("L");
+  const opp = dbRecords(D, mine).filter(r => r.team !== team);
+  const vs = new Map(); for (const x of sides) { let r = vs.get(x.opp); if (!r) { r = { opp: x.opp, w: 0, l: 0, t: 0, pf: 0, pa: 0, last: 0 }; vs.set(x.opp, r); } r[x.res === "W" ? "w" : x.res === "L" ? "l" : "t"]++; r.pf += x.us; r.pa += x.them; r.last = x.g[1]; }
+  const vsRows = [...vs.values()].sort((a, b) => (b.w + b.l + b.t) - (a.w + a.l + a.t) || a.opp.localeCompare(b.opp));
+  const recent = mine.slice(-15).reverse(), alias = D.franchise ? Object.keys(D.franchise).filter(k => D.franchise[k] === team) : [];
+  const fact = (k, v, s) => `<div class="dbfact"><small>${k}</small><b>${v}</b>${s ? `<span>${s}</span>` : ""}</div>`;
+  return pick + `<section class="card dbhero"><h2>${esc(team)}</h2><p class="sub">${alias.length ? `Includes ${esc(alias.join(", "))}. ` : ""}Every game we have since ${esc(bySeason[0].s)}: ${mine.length.toLocaleString()} games.</p>
+      <div class="dbfacts">${fact("All games", dbRec(all, soccer), dbPctTxt(dbPct(all.w, all.l, all.t)) + " win pct")}
+        ${best ? fact("Best season", esc(best.s), dbRec(best.reg, soccer)) : ""}${worst && worst !== best ? fact("Toughest season", esc(worst.s), dbRec(worst.reg, soccer)) : ""}
+        ${ws ? fact("Longest win streak", ws.n, `${dbDay(ws.from)} to ${dbDay(ws.to)}`) : ""}${ls ? fact("Longest losing streak", ls.n, `${dbDay(ls.from)} to ${dbDay(ls.to)}`) : ""}
+        ${wins[0] ? fact("Biggest win", `${wins[0].us}-${wins[0].them}`, `vs ${esc(wins[0].opp)}, ${dbDay(wins[0].g[1])}`) : ""}${losses[0] ? fact("Worst loss", `${losses[0].us}-${losses[0].them}`, `vs ${esc(losses[0].opp)}, ${dbDay(losses[0].g[1])}`) : ""}</div>
+      <div class="dbacts"><button type="button" class="btn" data-dbh2h="${esc(team)}">Compare head to head</button>${typeof openTeamByName === "function" && D.lg !== "cbb" ? `<button type="button" class="btn" data-dbopen="${esc(team)}">Team page: schedule and roster</button>` : ""}</div></section>
+    <section class="card tableCard"><h3 class="sgname">Season by season</h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Season</th><th>Team</th><th>${soccer ? "W-D-L" : "Record"}</th><th>${soccer ? "Pts" : "Pct"}</th><th>For</th><th>Against</th><th>Postseason</th></tr></thead><tbody>
+      ${bySeason.slice().reverse().map(x => `<tr><td><button type="button" class="linkbtn" data-dbgo-season="${x.i}">${esc(x.s)}</button></td><td>${esc(x.name)}</td><td>${x.reg ? dbRec(x.reg, soccer) : "—"}</td><td>${x.reg ? (soccer ? x.reg.pts : dbPctTxt(x.reg.pct)) : "—"}</td><td>${x.reg ? x.reg.pf : ""}</td><td>${x.reg ? x.reg.pa : ""}</td><td>${x.post ? dbRec(x.post, soccer) : ""}</td></tr>`).join("")}</tbody></table></div></section>
+    <section class="card tableCard"><h3 class="sgname">Latest games</h3><div class="scroll"><table class="dbgames">${recent.map(g => dbGameRow(D, g, team)).join("")}</table></div></section>
+    <section class="card tableCard"><h3 class="sgname">Against every opponent</h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Opponent</th><th>Games</th><th>${soccer ? "W-D-L" : "Record"}</th><th>Pct</th><th>For</th><th>Against</th><th>Last met</th></tr></thead><tbody>
+      ${vsRows.map(r => `<tr><td>${dbTeamBtn(r.opp)}</td><td>${r.w + r.l + r.t}</td><td><button type="button" class="linkbtn" data-dbvs="${esc(r.opp)}">${dbRec(r, soccer)}</button></td><td>${dbPctTxt(dbPct(r.w, r.l, r.t))}</td><td>${r.pf}</td><td>${r.pa}</td><td>${esc(dbDay(r.last))}</td></tr>`).join("")}</tbody></table></div></section>`;
+}
+function dbH2h(D){
+  const a = D.find(DB.a), b = D.find(DB.b), soccer = dbSoccer(D.lg);
+  const pick = `<div class="dbbar">${dbTeamOpts(D)}<input class="field" list="dbTeams" data-dbpick="a" placeholder="First team" value="${esc(a || "")}" aria-label="First team"><span class="dbvs">vs</span><input class="field" list="dbTeams" data-dbpick="b" placeholder="Second team" value="${esc(b || "")}" aria-label="Second team"></div>`;
+  if (!a || !b || a === b) return pick + `<p class="sub">Pick two teams to see every game between them${D.g.length ? ` (since ${esc(D.seasons[0])})` : ""}.</p>`;
+  const games = D.g.filter(g => { const h = D.canon(D.teams[g[2]]), w = D.canon(D.teams[g[3]]); return (h === a && w === b) || (h === b && w === a); });
+  if (!games.length) return pick + `<p class="sub">${esc(a)} and ${esc(b)} haven't played since ${esc(D.seasons[0])}.</p>`;
+  const sides = games.map(g => ({ g, ...dbSide(D, g, a) })), r = { w: 0, l: 0, t: 0, pf: 0, pa: 0 }, hr = { w: 0, l: 0, t: 0 }, ar = { w: 0, l: 0, t: 0 }, pr = { w: 0, l: 0, t: 0 };
+  for (const x of sides) { const k = x.res === "W" ? "w" : x.res === "L" ? "l" : "t"; r[k]++; r.pf += x.us; r.pa += x.them; (x.home ? hr : ar)[k]++; if (x.g[6] & DB_POST) pr[k]++; }
+  let s = 0; const lastRes = sides[sides.length - 1].res; for (let i = sides.length - 1; i >= 0 && sides[i].res === lastRes; i--) s++;
+  const bigA = sides.filter(x => x.res === "W").sort((p, q) => (q.us - q.them) - (p.us - p.them))[0], bigB = sides.filter(x => x.res === "L").sort((p, q) => (q.them - q.us) - (p.them - p.us))[0];
+  const fact = (k, v, sub) => `<div class="dbfact"><small>${k}</small><b>${v}</b>${sub ? `<span>${sub}</span>` : ""}</div>`;
+  return pick + `<section class="card dbhero"><h2>${esc(a)} <span class="dbvs">vs</span> ${esc(b)}</h2><p class="sub">${games.length} game${games.length === 1 ? "" : "s"} since ${esc(D.seasons[games[0][0]])}.</p>
+    <div class="dbfacts">${fact(`${dbPoss(a)} record`, dbRec(r, soccer), `${dbPctTxt(dbPct(r.w, r.l, r.t))} win pct`)}${fact("Average score", `${(r.pf / games.length).toFixed(1)} - ${(r.pa / games.length).toFixed(1)}`)}
+      ${fact(`${esc(a)} at home`, dbRec(hr, soccer))}${fact(`${esc(a)} away`, dbRec(ar, soccer))}${pr.w + pr.l + pr.t ? fact("In the postseason", dbRec(pr, soccer)) : ""}
+      ${fact("Current streak", `${lastRes === "W" ? esc(a) : lastRes === "L" ? esc(b) : "Tied"} ${lastRes === "T" ? "" : s}`, lastRes === "T" ? "last game was a draw" : `game${s === 1 ? "" : "s"} in a row`)}
+      ${bigA ? fact(`${dbPoss(a)} biggest win`, `${bigA.us}-${bigA.them}`, dbDay(bigA.g[1])) : ""}${bigB ? fact(`${dbPoss(b)} biggest win`, `${bigB.them}-${bigB.us}`, dbDay(bigB.g[1])) : ""}</div></section>
+    <section class="card tableCard"><h3 class="sgname">Every meeting</h3><div class="scroll"><table class="dbgames">${games.slice().reverse().map(g => dbGameRow(D, g, a)).join("")}</table></div></section>`;
+}
+function dbRecordsTab(D){
+  const soccer = dbSoccer(D.lg), top = (arr, f) => arr.slice().sort((x, y) => f(y) - f(x)).slice(0, 10);
+  const list = (title, gs, val) => `<section class="card tableCard"><h3 class="sgname">${title}</h3><div class="scroll"><table class="dbgames">${gs.map(g => `<tr><td class="dbval">${val(g)}</td>${dbGameRow(D, g).slice(4)}`).join("")}</table></div></section>`;
+  const seasons = []; D.seasons.forEach((s, i) => { const reg = D.g.filter(g => g[0] === i && !(g[6] & DB_POST)); if (!reg.length) return; const recs = dbRecords(D, reg, true), max = Math.max(...recs.map(r => r.gp));
+    for (const r of recs) if (r.gp >= max * .8 && i < D.seasons.length - 1) seasons.push({ ...r, s, i }); });
+  const score = soccer ? r => r.pts / r.gp : r => r.pct;
+  const seasonList = (title, rows) => `<section class="card tableCard"><h3 class="sgname">${title}</h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Season</th><th>Team</th><th>${soccer ? "W-D-L" : "Record"}</th><th>${soccer ? "Pts" : "Pct"}</th><th>Diff</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.s)}</td><td>${dbTeamBtn(D.canon(r.team), r.team)}</td><td>${dbRec(r, soccer)}</td><td>${soccer ? r.pts : dbPctTxt(r.pct)}</td><td>${r.pf - r.pa > 0 ? "+" : ""}${r.pf - r.pa}</td></tr>`).join("")}</tbody></table></div></section>`;
+  const streaks = (title, want) => { const S = dbStreaks(D, want); return `<section class="card tableCard"><h3 class="sgname">${title}</h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Games</th><th>Team</th><th>From</th><th>To</th></tr></thead><tbody>${S.map(x => `<tr><td><b>${x.n}</b></td><td>${dbTeamBtn(x.team)}</td><td>${esc(dbDay(x.from))}</td><td>${x.live ? "Still going" : esc(dbDay(x.to))}</td></tr>`).join("")}</tbody></table></div></section>`; };
+  let starters = "";
+  if (D.people && D.people.length) {
+    const P = new Map(); for (const g of D.g) for (const [pi, us, them] of [[g[7], g[4], g[5]], [g[8], g[5], g[4]]]) { if (pi == null || pi < 0) continue; let r = P.get(pi); if (!r) { r = { n: D.people[pi], w: 0, l: 0, t: 0, gs: 0 }; P.set(pi, r); } r.gs++; r[us > them ? "w" : us < them ? "l" : "t"]++; }
+    const rows = [...P.values()].sort((a, b) => b.w - a.w || a.l - b.l).slice(0, 20);
+    starters = `<section class="card tableCard"><h3 class="sgname">Most wins as the starting ${D.lg === "nfl" ? "quarterback" : "pitcher"} <small>team record in their starts</small></h3><div class="scroll"><table class="rank dbt"><thead><tr><th>#</th><th>Player</th><th>Starts</th><th>Record</th><th>Pct</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.n)}</td><td>${r.gs}</td><td>${r.w}-${r.l}${r.t ? "-" + r.t : ""}</td><td>${dbPctTxt(dbPct(r.w, r.l, r.t))}</td></tr>`).join("")}</tbody></table></div></section>`;
+  }
+  return `<p class="sub">Records in the games we have: ${esc(dbSince(D.lg))}.</p><div class="dbcols">
+    ${list("Most combined points", top(D.g, g => g[4] + g[5]), g => g[4] + g[5])}
+    ${list("Biggest margins", top(D.g, g => Math.abs(g[4] - g[5])), g => "+" + Math.abs(g[4] - g[5]))}
+    ${list(`Most ${soccer || D.lg === "nhl" ? "goals" : D.lg === "mlb" ? "runs" : "points"} by one team`, top(D.g, g => Math.max(g[4], g[5])), g => Math.max(g[4], g[5]))}
+    ${seasonList("Best seasons", top(seasons, score))}${seasonList("Toughest seasons", top(seasons, r => -score(r)))}
+    ${streaks("Longest winning streaks", "W")}${streaks("Longest losing streaks", "L")}${starters}</div>`;
+}
+function dbSortable(cols, rows, key, sortKey){
+  const k = sortKey && cols.some(c => c[0] === sortKey) ? sortKey : null, sorted = k ? rows.slice().sort((a, b) => (+b[k] || 0) - (+a[k] || 0)) : rows;
+  return `<div class="scroll"><table class="rank dbt"><thead><tr>${cols.map(([c, l, num]) => `<th>${num ? `<button type="button" data-dbsort="${key}|${c}" aria-pressed="${k === c}">${esc(l)}</button>` : esc(l)}</th>`).join("")}</tr></thead><tbody>
+    ${sorted.map((r, i) => `<tr>${cols.map(([c, , , f]) => `<td>${f ? f(r, i) : esc(r[c] ?? "")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const DB_STATNAME = { hr: "HR", avg: "AVG", ops: "OPS", rbi: "RBI", sb: "SB", era: "ERA", k: "K", so: "K", whip: "WHIP", w: "W", sv: "SV%", ppg: "PPG", rpg: "RPG", apg: "APG", tp: "3P%", fg: "FG%", spg: "SPG", bpg: "BPG", yds: "YDS", td: "TD", int: "INT", rtg: "RTG", cmp: "CMP%", ypa: "Y/A", ypc: "Y/C", att: "ATT", rec: "REC", ypr: "Y/R", tgt: "TGT", sacks: "SACKS", tkl: "TKL", tfl: "TFL", pd: "PD", gp: "GP", pct: "FG%", lng: "LONG", g: "G", a: "A", pts: "PTS", pm: "+/-", gaa: "GAA", so2: "SO", price: "Price (£m)", cs: "CS", saves: "SAVES", min: "MIN", gs: "GS", ip: "IP", bb: "BB", er: "ER" };
+const DB_GROUP = { hitters: "Hitters", pitchers: "Pitchers", players: "Players", qbs: "Quarterbacks", rbs: "Running backs", wrs: "Receivers", def: "Defense", ks: "Kickers", skaters: "Skaters", goalies: "Goalies", attackers: "Outfield players", keepers: "Goalkeepers" };
+function dbPlayers(D){
+  const lg = D.lg, Lx = DB.P && DB.P.leaders[lg], groups = Lx ? Object.keys(Lx.groups) : [], g = groups.includes(DB.pg) ? DB.pg : groups[0];
+  let lead = "";
+  if (g) { const rows = Lx.groups[g].map(p => ({ n: p.n, t: p.t, p: p.p, ...p.s })), keys = [...new Set(rows.flatMap(r => Object.keys(r)))].filter(k => !["n", "t", "p", "id"].includes(k) && rows.some(r => typeof r[k] === "number" || !isNaN(parseFloat(r[k]))));
+    lead = `<section class="card tableCard"><h3 class="sgname">${esc(Lx.season || "")} leaders <small>tap a column to sort</small></h3>
+      <div class="seg dbseg" role="group" aria-label="Group">${groups.map(k => `<button type="button" data-dbpg="${esc(k)}" aria-pressed="${k === g}">${esc(DB_GROUP[k] || k)}</button>`).join("")}</div>
+      ${dbSortable([["n", "Player", 0, r => `<b>${esc(r.n)}</b>`], ["t", "Team"], ["p", "Pos"], ...keys.map(k => [k, DB_STATNAME[k] || k.toUpperCase(), 1])], rows, "lead", DB.psort)}</section>`; }
+  let pit = "";
+  if (lg === "mlb" && DB.P && DB.P.mlb_pitchers.length) {
+    const M = new Map(); for (const [n, season, ip, so, bb, hr, er, gs] of DB.P.mlb_pitchers) { let r = M.get(n); if (!r) { r = { n, ip: 0, so: 0, bb: 0, hr: 0, er: 0, gs: 0, seasons: 0, from: season, to: season }; M.set(n, r); } r.ip += ip || 0; r.so += so || 0; r.bb += bb || 0; r.hr += hr || 0; r.er += er || 0; r.gs += gs || 0; r.seasons++; r.from = Math.min(r.from, season); r.to = Math.max(r.to, season); }
+    const rows = [...M.values()].map(r => ({ ...r, ip: Math.round(r.ip * 10) / 10, era: r.ip ? Math.round(r.er * 9 / r.ip * 100) / 100 : 0, k9: r.ip ? Math.round(r.so * 9 / r.ip * 10) / 10 : 0, span: r.from === r.to ? String(r.from) : `${r.from}-${String(r.to).slice(2)}` })).filter(r => r.ip >= 50);
+    pit = `<section class="card tableCard"><h3 class="sgname">Starting pitchers since 2020 <small>50+ innings, every season added up</small></h3>${dbSortable([["n", "Pitcher", 0, r => `<b>${esc(r.n)}</b>`], ["span", "Seasons"], ["gs", "GS", 1], ["ip", "IP", 1], ["so", "K", 1], ["bb", "BB", 1], ["hr", "HR", 1], ["era", "ERA", 1], ["k9", "K/9", 1]], rows.sort((a, b) => b.so - a.so).slice(0, 150), "pit", DB.psort)}</section>`;
+  }
+  const R = D.roster || [], q = tkey(DB.pq), hits = q ? R.filter(p => tkey(`${p[0]} ${p[1]} ${p[2]}`).includes(q)) : [];
+  const roster = R.length ? `<section class="card tableCard"><h3 class="sgname">Every rostered player <small>${R.length.toLocaleString()} players</small></h3>
+      <input class="field" type="search" data-dbpq placeholder="Find a player, team or position" value="${esc(DB.pq)}" aria-label="Find a player">
+      ${q ? (hits.length ? `<div class="scroll"><table class="rank dbt"><thead><tr><th>Player</th><th>Team</th><th>Pos</th><th>#</th></tr></thead><tbody>${hits.slice(0, 150).map(p => `<tr><td><b>${esc(p[0])}</b>${p[4] ? ` <span class="dbrc">Rookie</span>` : ""}</td><td>${dbTeamBtn(D.canon(p[1]), p[1])}</td><td>${esc(p[2])}</td><td>${esc(p[3])}</td></tr>`).join("")}</tbody></table></div>${hits.length > 150 ? `<p class="sub">Showing 150 of ${hits.length}. Type more to narrow it down.</p>` : ""}` : `<p class="sub">No players match.</p>`) : `<p class="sub">Type a name, a team or a position (QB, C, GK…).</p>`}</section>` : "";
+  return (lead || roster || pit) ? lead + pit + roster : `<p class="sub">No player data for ${esc(D.name)} yet.</p>`;
+}
+function dbTennis(){
+  const T = DB.P && DB.P.tennis[DB.tour]; if (!T) return `<div class="teamnote">${typeof cosmoLoad === "function" ? cosmoLoad("Loading players…") : "Loading…"}</div>`;
+  const q = tkey(DB.pq), rows = T.players.map((p, i) => ({ ...p, i: i + 1, hard: p.s.Hard || 0, clay: p.s.Clay || 0, grass: p.s.Grass || 0, peak: p.pk ? p.pk[1] : 0, peakAt: p.pk ? String(p.pk[0]) : "" })).filter(p => !q || tkey(`${p.n} ${p.c}`).includes(q));
+  return `<div class="dbbar"><div class="seg" role="group" aria-label="Tour"><button type="button" data-dbtour="atp" aria-pressed="${DB.tour === "atp"}">Men (ATP)</button><button type="button" data-dbtour="wta" aria-pressed="${DB.tour === "wta"}">Women (WTA)</button></div>
+      <input class="field" type="search" data-dbpq placeholder="Find a player or country" value="${esc(DB.pq)}" aria-label="Find a player"></div>
+    <section class="card tableCard"><h3 class="sgname">The top 300 by Elo rating <small>results through ${esc(String(T.through || "").replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3"))}, every match since 2012</small></h3>
+    ${dbSortable([["i", "#"], ["n", "Player", 0, r => `<b>${esc(r.n)}</b> <small class="muted">${esc(r.c || "")}</small>`], ["rk", "Rank", 0], ["elo", "Elo", 1], ["hard", "Hard", 1], ["clay", "Clay", 1], ["grass", "Grass", 1],
+      ["peak", "Peak", 1, r => r.peak ? `${r.peak} <small class="muted">${esc(r.peakAt.slice(0, 4))}-${esc(r.peakAt.slice(4, 6))}</small>` : ""], ["m", "Matches", 1], ["sv", "Serve pts %", 1], ["rt", "Return pts %", 1], ["age", "Age", 1], ["ht", "Height", 1], ["h", "Plays"]], rows, "ten", DB.psort)}</section>`;
+}
+function dbGreats(){
+  const G = DB.G; if (!G) return `<div class="teamnote">Loading…</div>`;
+  const sports = [["all", "All"], ["nfl", "NFL"], ["nba", "NBA"], ["mlb", "MLB"], ["nhl", "NHL"], ["epl", "Soccer"], ["tennis", "Tennis"]], f = DB.gsport;
+  const inSport = lg => f === "all" || lg === f || (f === "tennis" && (lg === "atp" || lg === "wta"));
+  const LGN = { nfl: "NFL", nba: "NBA", mlb: "MLB", nhl: "NHL", epl: "Premier League", atp: "Men's tennis", wta: "Women's tennis" };
+  const legends = G.legends.filter(l => inSport(l[2])), moments = G.moments.filter(m => inSport(m[2]));
+  return `<div class="seg dbseg" role="group" aria-label="Sport">${sports.map(([k, l]) => `<button type="button" data-dbgs="${k}" aria-pressed="${k === f}">${l}</button>`).join("")}</div>
+    <section class="card tableCard"><h3 class="sgname">The all-time 200 <small>the greatest players across the sports, ranked by Cosmo Sports</small></h3><div class="scroll"><table class="rank dbt"><thead><tr><th>#</th><th>Player</th><th>Sport</th><th>Pos</th><th>Most tied to</th></tr></thead><tbody>
+      ${legends.map(l => `<tr><td>${l[0]}</td><td><b>${esc(l[1])}</b></td><td>${esc(LGN[l[2]] || l[2])}</td><td>${esc(l[3] || "")}</td><td>${esc(l[4] === "Tennis" ? "" : l[4])}</td></tr>`).join("")}</tbody></table></div></section>
+    <section class="card tableCard" id="dbMoments"><h3 class="sgname">The greatest moments</h3><div class="scroll"><table class="rank dbt"><thead><tr><th>#</th><th>Moment</th><th>Year</th><th>Sport</th><th>Who</th></tr></thead><tbody>
+      ${moments.map(m => `<tr><td>${m[0]}</td><td><b>${esc(m[1])}</b></td><td>${esc(m[3])}</td><td>${esc(LGN[m[2]] || m[2])}</td><td>${esc(m[4])}</td></tr>`).join("")}</tbody></table></div></section>`;
+}
+function drawDb(){
+  const el = $("#dbView"); if (!el) return;
+  const lg = DB.lg, D = DB.L[lg], meta = DB.meta, league = dbIsLeague(lg);
+  const chips = `<div class="dbchips" role="group" aria-label="League">${DB_LGS.filter(([k]) => !meta || !dbIsLeague(k) || meta.leagues[k]).map(([k, l, i]) => `<button type="button" data-dblg="${k}" aria-pressed="${k === lg}"><span aria-hidden="true">${i}</span>${l}</button>`).join("")}</div>`;
+  const hasPlayers = league && meta && ((meta.leagues[lg] && meta.leagues[lg].players) || ["nfl", "nba", "mlb", "nhl", "epl"].includes(lg));
+  if (league && DB.tab === "players" && meta && !hasPlayers) DB.tab = "seasons";
+  const tabs = league ? `<div class="seg dbtabs" role="tablist" aria-label="Section">${DB_TABS.filter(([k]) => k !== "players" || hasPlayers).map(([k, l]) => `<button type="button" role="tab" data-dbtab="${k}" aria-selected="${DB.tab === k}" aria-pressed="${DB.tab === k}">${l}</button>`).join("")}</div>` : "";
+  const head = `<div class="lghead dbhead"><div><h1>Database</h1><p class="sub">${league ? (D ? `${esc(D.name)}: ${esc(dbSince(lg))}.` : "") : lg === "tennis" ? "Every ATP and WTA player's rating, built from every match since 2012." : "The greatest players and moments in sports."}${meta ? ` Updated ${esc(new Date(meta.built.replace("Z", ":00Z")).toLocaleDateString([], { month: "short", day: "numeric" }))}.` : ""}</p></div></div>`;
+  let body;
+  if (DB.err) body = `<div class="teamnote"><b>Couldn't open the database</b>${esc(DB.err)}<button type="button" class="btn" data-dbretry>Try again</button></div>`;
+  else if (!meta || (league && !D) || (lg === "tennis" && !DB.P) || (lg === "greats" && !DB.G) || (league && DB.tab === "players" && !DB.P)) body = `<div class="teamnote">${typeof cosmoLoad === "function" ? cosmoLoad("Opening the database…") : "Opening the database…"}</div>`;
+  else if (lg === "tennis") body = dbTennis();
+  else if (lg === "greats") body = dbGreats();
+  else body = ({ seasons: dbSeasons, teams: dbTeam, h2h: dbH2h, records: dbRecordsTab, players: dbPlayers }[DB.tab] || dbSeasons)(D);
+  el.innerHTML = head + chips + tabs + `<div class="dbbody">${body}</div>`;
+}
+function dbGo(patch){ Object.assign(DB, patch); lsSet("db-lg", DB.lg); lsSet("db-tab", DB.tab); drawDb(); dbLoad(); }
+// a team page's "History in the Database": that team's page in the Database
+document.addEventListener("click", e => { const b = e.target.closest("[data-team2db]"); if (!b) return; const [lg, name] = b.dataset.team2db.split("|");
+  const d = $("#teamDlg"); if (d && d.open) d.close(); setSport("db"); dbGo({ lg, tab: "teams", team: name }); });
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-dblg],[data-dbtab],[data-dbteam],[data-dbh2h],[data-dbvs],[data-dbgo-season],[data-dbmore],[data-dbpg],[data-dbsort],[data-dbtour],[data-dbgs],[data-dbretry],[data-dbopen],[data-go2db]"); if (!t) return;
+  const d = t.dataset;
+  if (d.go2db){ setSport("db"); dbGo({ lg: "greats", gsport: "all" }); setTimeout(() => { const m = $("#dbMoments"); if (m) m.scrollIntoView({ behavior: "smooth" }); }, 400); return; }
+  if (!t.closest("#dbView")) return;
+  if (d.dblg) return dbGo({ lg: d.dblg, season: null, team: null, a: null, b: null, sq: "", pq: "", psort: null, show: 100 });
+  if (d.dbtab) return dbGo({ tab: d.dbtab, psort: null });
+  if (d.dbteam) { window.scrollTo({ top: 0, behavior: "smooth" }); return dbGo({ tab: "teams", team: d.dbteam }); }
+  if (d.dbh2h) return dbGo({ tab: "h2h", a: d.dbh2h, b: DB.b && DB.b !== d.dbh2h ? DB.b : null });
+  if (d.dbvs) { window.scrollTo({ top: 0, behavior: "smooth" }); return dbGo({ tab: "h2h", a: DB.team, b: d.dbvs }); }
+  if (d.dbgoSeason != null) { window.scrollTo({ top: 0, behavior: "smooth" }); return dbGo({ tab: "seasons", season: +d.dbgoSeason }); }
+  if (d.dbmore != null) return dbGo({ show: DB.show + 100 });
+  if (d.dbpg) return dbGo({ pg: d.dbpg, psort: null });
+  if (d.dbsort) return dbGo({ psort: d.dbsort.split("|")[1] });
+  if (d.dbtour) return dbGo({ tour: d.dbtour, psort: null });
+  if (d.dbgs) return dbGo({ gsport: d.dbgs });
+  if (d.dbretry != null) return dbGo({});
+  if (d.dbopen) { try { openTeamByName(DB.lg, d.dbopen); } catch {} }
+});
+document.addEventListener("change", e => {
+  const t = e.target; if (!t.closest || !t.closest("#dbView")) return;
+  if (t.matches("[data-dbseason]")) return dbGo({ season: +t.value, sq: "", show: 100 });
+  if (t.matches("[data-dbpick]")) { const D = DB.L[DB.lg], v = D && D.franchises.find(x => x.toLowerCase() === t.value.trim().toLowerCase()); if (v) dbGo({ [t.dataset.dbpick]: v }); }
+});
+document.addEventListener("input", e => {
+  const t = e.target; if (!t.closest || !t.closest("#dbView")) return;
+  const keep = sel => { const v = t.value, pos = t.selectionStart; drawDb(); const n = $(sel); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} } return v; };
+  if (t.matches("[data-dbsq]")) { DB.sq = t.value; clearTimeout(DB.qt); DB.qt = setTimeout(() => keep("[data-dbsq]"), 200); }
+  if (t.matches("[data-dbpq]")) { DB.pq = t.value; clearTimeout(DB.qt); DB.qt = setTimeout(() => keep("[data-dbpq]"), 200); }
+  if (t.matches("[data-dbpick]")) { const D = DB.L[DB.lg], v = D && D.franchises.find(x => x.toLowerCase() === t.value.trim().toLowerCase()); if (v) dbGo({ [t.dataset.dbpick]: v }); }
+});
 /* ---------- app shell: navigation, sheets, help, settings, tour, sharing ---------- */
 function goTab(name){ showTab(name); const el = $("#tab-"+name); if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 30); }
 // bottom bar: Today, Scores (the league you last looked at), Picks, Following, More
@@ -8397,10 +8676,10 @@ document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click",
   if (n === "more"){ const a = $("#moreAcct"); if (a) a.textContent = czKey() && CZ.me ? `👤 ${CZ.me.name}` : "👤 Sign in"; $("#moreDlg").showModal(); return; }
   if (b.getAttribute("aria-current") === "page"){ window.scrollTo({ top: 0, behavior: "smooth" }); if (n === "scores" && SPORT !== "tennis" && TT !== "games") setTT("games"); return; }
   if (n !== "scores"){ if (SPORT !== n) navTo(() => setSport(n)); return; }
-  if (n === "scores"){ const lg = ["universe", "following", "play", "comets", "record", "cosmic"].includes(SPORT) ? lsGet("lastLeague", "nfl") : SPORT;
+  if (n === "scores"){ const lg = ["universe", "following", "play", "comets", "record", "cosmic", "db"].includes(SPORT) ? lsGet("lastLeague", "nfl") : SPORT;
     if (lg === "tennis") navTo(() => { setSport("tennis"); goTab("live"); }); else if (SPORT !== lg) navTo(() => setSport(lg)); }
 }));
-function navMark(){ const cur = COSMIC_ONLY ? (["home", "battle", "packs", "coll"].includes(CZ.tab) ? "cz:" + CZ.tab : "more") : ["universe", "following", "cosmic"].includes(SPORT) ? SPORT : SPORT === "comets" || SPORT === "record" || SPORT === "play" ? "more" : "scores";
+function navMark(){ const cur = COSMIC_ONLY ? (["home", "battle", "packs", "coll"].includes(CZ.tab) ? "cz:" + CZ.tab : "more") : ["universe", "following", "cosmic", "db"].includes(SPORT) ? SPORT : SPORT === "comets" || SPORT === "record" || SPORT === "play" ? "more" : "scores";
   document.querySelectorAll("[data-nav]").forEach(b => b.setAttribute("aria-current", b.dataset.nav === cur ? "page" : "false"));
   const dot = $("#navPlayDot"); if (dot) dot.hidden = !(CZ.bat && CZ.me && CZ.bat.mine.some(x => x.status === "open" && x.to === CZ.me.uid)); }
 $("#moreDlg").addEventListener("click", e => { if (e.target.id === "moreDlg") $("#moreDlg").close(); });
@@ -8410,7 +8689,7 @@ document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", 
   if (g === "getapp"){ if (INST.deferred){ INST.deferred.prompt(); INST.deferred = null; } else { $("#installHow").innerHTML = `<h2 id="iosTitle">Get Cosmo Sports</h2>${installCardHtml("sheet")}<div class="dlgfoot"><span></span><button class="btn" id="iosClose">Close</button></div>`; bindInstall($("#installHow")); $("#iosDlg").showModal(); $("#iosClose").onclick = () => $("#iosDlg").close(); } return; }
   if (g === "account"){ if (czKey()){ renderSettings(); $("#settingsDlg").showModal(); } else openSignIn(); return; }
   if (g === "help") $("#helpDlg").showModal(); else if (g === "settings"){ renderSettings(); $("#settingsDlg").showModal(); }
-  else if (g === "following" || g === "universe" || g === "play" || g === "comets" || g === "record" || g === "cosmic"){ setSport(g); window.scrollTo({ top: 0, behavior: "smooth" }); } else if (g === "search") openSearch();
+  else if (g === "following" || g === "universe" || g === "play" || g === "comets" || g === "record" || g === "cosmic" || g === "db"){ setSport(g); window.scrollTo({ top: 0, behavior: "smooth" }); } else if (g === "search") openSearch();
   else if (g === "about") $("#aboutDlg").showModal(); else { if (SPORT !== "tennis") setSport("tennis"); goTab(g); }
 }));
 $("#helpBtn").addEventListener("click", () => $("#helpDlg").showModal());
@@ -8459,7 +8738,7 @@ renderFeed();
   if (TENNIS_READY) tennisInit();
   warpIntro();
   const sp0 = COSMIC_ONLY ? "cosmic" : q.get("sport") || lsGet("startSport", "") || lsGet("sport", HOSTED ? "universe" : "tennis");
-  if (["following", "universe", "play", "comets", "record", "cosmic"].includes(sp0) || (sp0 !== "tennis" && SPORTS.leagues[sp0])) setSport(sp0);
+  if (["following", "universe", "play", "comets", "record", "cosmic", "db"].includes(sp0) || (sp0 !== "tennis" && SPORTS.leagues[sp0])) setSport(sp0);
   { const t = q.get("tab"); if ((COSMIC_ONLY || sp0 === "cosmic") && ["home", "battle", "bet", "mine", "packs", "market", "trades", "coll", "check", "lb"].includes(t)){ CZ.tab = t; lsSet("cz-tab", t); } }
   setTimeout(navMark, 0);
   // Cosmic only: no welcome tour (it picks teams to follow); Cosmic has its own sign-up

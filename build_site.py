@@ -50,7 +50,7 @@ MANIFEST = {
         {"name": "Ask Cosmo", "short_name": "Ask", "url": "./?ask=1", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
         {"name": "Picks: the Daily 3", "short_name": "Picks", "url": "./?sport=play", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
         {"name": "Following", "short_name": "Following", "url": "./?sport=following", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
-        {"name": "Cosmic Games", "short_name": "Play", "url": "./?sport=cosmic&tab=battle", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+        {"name": "Database", "short_name": "Database", "url": "./?sport=db", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
         {"name": "Find a team", "short_name": "Search", "url": "./?search=1", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
         ],
 }

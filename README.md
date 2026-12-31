@@ -7,11 +7,12 @@ standings, team pages, news and data-driven predictions for the NFL, NBA, MLB, N
 It installs on iPhone, Android, Windows and Mac, updates itself every night, and runs on free hosting.
 
 **What makes it different**
-* **Cosmic Games:** in Cosmic › Play, a lineup of up to five of your cards plays a whole simulated game of its sport
-  against a real person or the AI, play by play (nine innings, four quarters, three periods with overtime and a
-  shootout, ninety minutes with penalties, or tennis matches), with box scores, grades out of 10 and an Elo game
-  rating ranked on Leaders. The engine is `alerts/sim.js`: card ratings come from rarity, level and the real player,
-  lineup strength decides the odds of every play, and games are seeded so they replay exactly.
+* **The Database:** look up any past season's standings and results, a team's history season by season (best and
+  worst years, streaks, biggest wins, record against every opponent), head-to-head records between any two teams,
+  league records and streaks, this season's stat leaders, every rostered player, MLB starting pitchers since 2020, the
+  top 300 tennis players by Elo and the all-time top 200 players and greatest moments. `db_build.py` rebuilds it every
+  night into `docs/db/` (one file per league, loaded when it's opened) from every game in `data/history`, nflverse's NFL
+  games since 1999, the player and roster files and the tennis ratings; the app works out the tables in the browser.
 * **Picks:** a **Daily 3** of the day's closest calls with a streak, a shareable result grid and friend challenge
   links (no account needed), plus your running record against the Cosmo model.
 * **Comets:** articles and takes from you to everyone who uses the app, with a reader, share links, a teaser on
@@ -114,11 +115,10 @@ network blocks ESPN and the alerts service (some school, work and hotel Wi-Fi, V
 app shows that copy, a few minutes behind and labeled as such, instead of an error. All of these allow personal, non-commercial use, so keep
 the app free and ad-free. There is no free official feed with the same detail for the NFL, NBA or Premier League.
 
-**Backups.** The alerts service backs up everything Cosmic keeps (accounts, cards, the Market, auctions, trades, battles and
-push subscriptions) once a day a little after 08:00 UTC, as one gzipped JSON file in KV. Daily backups are kept 14 days and
-Sunday's 90. In Cosmic, **Owner inbox › Backups** (with the owner key) lists them and can take one now, download one, or
+**Backups.** The alerts service backs up everything it keeps (accounts, push subscriptions and Cosmic's records) once a day a little after 08:00 UTC, as one gzipped JSON file in KV. Daily backups are kept 14 days and
+Sunday's 90. **Owner inbox › Backups** (with the owner key, at the foot of Cosmic) lists them and can take one now, download one, or
 restore one; a restore first backs up the current state, so it can be undone, and accounts deleted since the backup stay
-deleted. Every player can also download their own data (**Download my data** at the bottom of Cosmic).
+deleted. Every player can also download their own data (**Settings › Account › Download my data**).
 
 **Comets (your articles)** are stored by the alerts service and shown to everyone. Only you can write them:
 1. Pick a long passphrase you don't use anywhere else (this is your writer key).
@@ -150,20 +150,12 @@ market knows injuries and lineups the models don't, which is why it stays ahead 
 
 No model is certain. Bet only what you can afford to lose.
 
-### Cosmic (social betting with play money)
+### Cosmic (retired)
 
-**More › Cosmic** (or `?sport=cosmic`). Everyone starts with 1,000 Cosmic Coins and can claim more daily (a streak adds up to
-+300, all earnings paying 5% under the round number: `CZ_EARN`). Coins are bet on real NFL, NBA, MLB, NHL and Premier League games at the sportsbook's moneyline (or the model's fair price
-with a 4.5% margin where there's no line), with winnings 5% under that price's profit, and bets settle automatically after the final. Coins buy numbered cards for every team and
-every player on every NFL, NBA, MLB, NHL and Premier League roster (`alerts/rosters.mjs` → `docs/rosters.json`, refreshed nightly), the top 100 players on each tennis tour, and the top 100 college football and basketball programs (Campus Stars), in seven
-rarities, each a body in the solar system: the Sun (1 of 1), the Moon (1 of 10), Earth (1 of 25), Mars (1 of 50), Neptune (1 of 100),
-Venus (1 of 250) and Jupiter (1 of 1,000). There are also 1-of-1 All-Time legends, Iconic Moments and Binary Stars (two connected
-players on one card), and one Grail per league. Cards come from packs (Jupiter 100, Venus 250, Mars 1,000, Moon 5,000, Sun 10,000,
-Solar System 100,000 coins), each with published
-odds per card; a pack can be limited to one league. Cards can be sold back to the shop (71% of the card's value; the copy returns
-to packs) or listed on the Market for other players (5% fee). Supply is shared by everyone and enforced by the alerts service's Durable Object, so there is only ever one
-1/1 of each. Coins and cards have no cash value: coins can't be bought with money or cashed out, cards only trade for coins inside
-Cosmic, and the cards are not blockchain NFTs.
+Cosmic, the play-money game of coins, bets on real games, collectible cards and Cosmic Games, is switched off:
+`COSMIC_OFF` in `template.html` sends its routes to Today and hides its entry points. Its code (the page's Cosmic section,
+the alerts service's `/cosmic` routes, `alerts/sim.js`) and every account's records are kept, so it could come back.
+Accounts stay, for followed teams, picks and settings.
 
 ### Season odds
 
@@ -184,13 +176,13 @@ record in each league and overall, how often the betting favorite won the same g
 made: on every pick, and on value bets only (the model's chance at least 3 points above the market's). A copy is saved to
 `docs/track.json` every night.
 
-## Cosmic sign-in (passkeys)
+## Accounts (passkeys)
 
-Cosmic accounts sign in with passkeys (WebAuthn): Face ID, a fingerprint or the device passcode. It's free and needs no outside
+Accounts sign in with passkeys (WebAuthn): Face ID, a fingerprint or the device passcode. It's free and needs no outside
 service; the alerts service checks each sign-in's signature itself. Signed-in players' followed teams, settings and picks are
 saved to their account (`/cosmic/data`) and restored on any device. Browsers without passkeys fall back to a device key.
 Passkeys belong to the address they were made on, so after moving to a new domain, players sign in there once with their
-**Account key** (Cosmic › footer) and add a passkey.
+**Account key** and add a passkey.
 
 ## Your own domain
 
@@ -241,8 +233,8 @@ an offline mode, a [privacy policy](docs/privacy.html) and [terms of use](docs/t
   spoiler shield when you're watching later. No account, no ads, no tracking.
 * **Keywords:** live scores, sports scores, NFL, NBA, MLB, NHL, Premier League, tennis, play by play, box score,
   predictions, picks, sports alerts, AI sports, sports analytics, win probability
-* **Category:** Sports · **Content rating:** 17+ / Mature: answer "yes" to gambling-related content (the app shows
-  odds but takes no bets and has no prizes) and "yes" to AI-generated content (Cosmic card battle verdicts) · **Privacy policy URL:** `https://YOUR-GITHUB-USERNAME.github.io/Baseline/privacy.html`
+* **Category:** Sports · **Content rating:** answer "yes" to gambling-related content (the app shows
+  odds but takes no bets and has no prizes) and "no" to AI-generated content · **Privacy policy URL:** `https://YOUR-GITHUB-USERNAME.github.io/Baseline/privacy.html`
 * **Screenshots:** `docs/screenshots/` (phone and desktop). **Icon:** `docs/icon-512.png`. **Feature graphic /
   social image:** `docs/og-image.png`. The source artwork for the logo is in `brand/`.
 
