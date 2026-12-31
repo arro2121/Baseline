@@ -30,4 +30,5 @@ The owner keeps a private copy of the site on claude.ai: https://claude.ai/artif
 - Develop on the branch you're given, open a PR, merge it; keep `CLAUDE.md` rules above in every round.
 - Tests: `node alerts/test/test_cards.mjs`, `node alerts/test/test_security.mjs`, `node alerts/test/test_round2.mjs`, `node alerts/test/test_games.mjs`, `python alerts/test/test_db.py`.
 - The site shows no team logos, player photos, league marks or video clips (see `docs/terms.html`).
-- The Database (`docs/db/`) is rebuilt nightly by `db_build.py`; run it locally with `python db_build.py <nflverse games.csv>`.
+- The Database (`docs/db/`) is rebuilt nightly by `db_build.py`; run it locally with `python db_build.py <nflverse games.csv>`. Its
+  history comes from `tools/db_history.py` (writes `data/db_history/`; rerun it now and then, nightly only refreshes tennis).

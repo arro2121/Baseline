@@ -2115,7 +2115,10 @@ table.dbgames td:first-child,table.dbgames .dbtag{white-space:nowrap;color:var(-
 .dbsp{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}.dbval{font-weight:800;color:var(--ink)!important}
 .dbres{font-weight:800;width:20px}.dbres.rW{color:#34d399}.dbres.rL{color:#f87171}.dbres.rT{color:var(--muted)}
 .dbrc{font-size:.7rem;font-weight:700;color:#0b1020;background:#fde68a;border-radius:6px;padding:1px 5px}
-.dbmore{margin-top:10px}.dbcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 14px}
+.dbmore{margin-top:10px}
+.dbbars{display:grid;gap:6px}.dbbarrow{display:grid;grid-template-columns:minmax(0,180px) 1fr auto;gap:10px;align-items:center;font-size:.88rem}.dbbarrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbbarrow i{display:block;height:10px;border-radius:6px;background:var(--accent);min-width:4px}.dbbarrow b{font-variant-numeric:tabular-nums}
+.dbpcard h3{margin:0 0 2px}.dbpcard .dbfacts{margin:8px 0}.dbcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 14px}
 @media (max-width:520px){.dbbar .field{max-width:100%;flex:1}table.dbgames .dbtag{display:none}}
 .czgame{display:grid;gap:10px}.czg-top{display:flex;justify-content:space-between;align-items:center}.czg-st{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f87171}
 .czg-board{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(192,132,252,.14));border:1px solid var(--line-2)}
@@ -2789,6 +2792,7 @@ dialog.onb p{margin:0 0 12px}
 <dialog id="newDlg" class="modal packd" aria-labelledby="newTitle"><div class="dlg">
   <div class="pkhead"><span>✨</span><div><h2 id="newTitle">What's new in Cosmo Sports</h2><p>Cosmo Sports is becoming a sports database.</p></div></div>
   <ul class="newlist">
+    <li><i>🏆</i><span><b>A century of history.</b> Every champion in every league, franchise records back to their founding, MLB careers and leaders since 1871 with awards and the Hall of Fame, NFL leaders, careers and every draft, English football tables since 1888, and every tennis Grand Slam final since 1968. In the Database, under History.</span></li>
     <li><i>📚</i><span><b>The Database.</b> A new section for looking things up: every past season's standings and results, each team's history season by season, head-to-head records between any two teams, league records and streaks, and players. In the top chips, the bottom bar and More.</span></li>
     <li><i>🏛️</i><span><b>All-time greats and great moments.</b> The 200 greatest players across the leagues and the greatest moments in sports history, ranked, in the Database.</span></li>
     <li><i>🧹</i><span><b>Cards and betting are gone.</b> Cosmic (coins, bets, card packs, the Market and Cosmic Games) has been retired. Your account stays, for your teams, picks and settings.</span></li>
@@ -2903,7 +2907,7 @@ dialog.onb p{margin:0 0 12px}
     <h3 id="h-games">Games, box scores and replays</h3>
     <p>Tap any game for its page: an animated field that replays each play, the win-probability chart with its turning points, the box score, team stats and game info. Before and during a game, Game info shows the model's reasons, the projected score and how the model compares with the betting line. Tap ☆ next to a team to follow it. <b>🎧 Listen</b> in a live game reads each play aloud like a radio call.</p>
     <h3 id="h-db">The Database</h3>
-    <p><b>Database</b> (in the top chips, the bottom bar and More) is for looking things up. Pick a league, then: <b>Seasons</b> rebuilds the standings and results of any season we have; <b>Teams</b> shows a team's record season by season, its best and worst years, biggest wins and longest streaks, and its record against every opponent; <b>Head to head</b> compares any two teams, every meeting included; <b>Records</b> has the league's highest-scoring games, biggest blowouts, best seasons and longest streaks; <b>Players</b> has this season's leaders and every rostered player. The <b>All-time greats</b> and <b>Great moments</b> lists cover every sport. How far back each league goes depends on the data: NFL since 1999, Premier League since 2017, college football since 2018, college basketball since 2019 and the NBA, NHL and MLB since 2021, with tennis ratings from 2012.</p>
+    <p><b>Database</b> (in the top chips, the bottom bar and More) is for looking things up. Pick a league, then: <b>Seasons</b> rebuilds the standings and results of any season we have; <b>Teams</b> shows a team's record season by season, its best and worst years, biggest wins and longest streaks, and its record against every opponent; <b>Head to head</b> compares any two teams, every meeting included; <b>Records</b> has the league's highest-scoring games, biggest blowouts, best seasons and longest streaks; <b>Players</b> has this season's leaders and every rostered player; <b>History</b> has every champion and franchise records, plus, for MLB (since 1871), career and season leaders, every real career, awards and the Hall of Fame, for the NFL (since 1920) leaders, careers and every draft since 1980, and for English football every final table since 1888. Team pages list their earlier seasons too. Tennis adds every Grand Slam final and the most titles since 1968, and <b>All-time</b> has the latest champions in every league, the 200 greatest players and the greatest moments. How far back each league goes depends on the data: NFL since 1999, Premier League since 2017, college football since 2018, college basketball since 2019 and the NBA, NHL and MLB since 2021, with tennis ratings from 2012.</p>
     <h3 id="h-comets">Comets</h3>
     <p><b>Comets</b> (in the top chips and in More) has articles and takes from Cosmo Sports, written for everyone who uses the app. The newest one also shows on Today, and with notifications on you'll hear when a new one is published (turn that off in Settings). Share any article with its link.</p>
     <h3 id="h-alerts" class="webonly">Alerts and the morning briefing</h3>
@@ -7834,7 +7838,7 @@ function maybeOnboard(force){
   drawOnb(); $("#onbDlg").showModal();
 }
 // a one-time look at what's new, for people who already use the app (new people get the welcome tour instead)
-const NEW_V = "2026-12-database1";
+const NEW_V = "2026-12-history1";
 function maybeWhatsNew(){
   if (lsGet("seen-new", "") === NEW_V) return; if ((!lsGet("onboarded", false) && !czKey()) || navigator.webdriver || !HOSTED){ lsSet("seen-new", NEW_V); return; }
   lsSet("seen-new", NEW_V); setTimeout(() => { if (!document.querySelector("dialog[open]")) $("#newDlg").showModal(); }, 900);
@@ -8411,10 +8415,10 @@ function refreshView(){
 /* ================= The Database: past seasons, team histories, head to head, records, players =================
    Built nightly by db_build.py into db/*.json, one file per league, loaded when you open it. Standings, histories,
    head-to-head records, records and streaks are worked out here from every game. */
-const DB = { meta: null, L: {}, P: null, G: null, err: null, lg: lsGet("db-lg", "nfl"), tab: lsGet("db-tab", "seasons"), season: null, team: null, a: null, b: null,
+const DB = { meta: null, L: {}, P: null, G: null, C: null, H: {}, hv: "champs", hk: "career", hs: null, hq: "", ak: "MVP", dy: null, ey: null, tv: "ratings", err: null, lg: lsGet("db-lg", "nfl"), tab: lsGet("db-tab", "seasons"), season: null, team: null, a: null, b: null,
   q: "", pq: "", pg: null, psort: null, tour: "atp", gsport: "all", tsort: null, sq: "", show: 100 };
 const DB_LGS = [["nfl", "NFL", "🏈"], ["nba", "NBA", "🏀"], ["mlb", "MLB", "⚾"], ["nhl", "NHL", "🏒"], ["epl", "EPL", "⚽"], ["cfb", "CFB", "🏈"], ["cbb", "CBB", "🏀"], ["tennis", "Tennis", "🎾"], ["greats", "All-time", "🏛️"]];
-const DB_TABS = [["seasons", "Seasons"], ["teams", "Teams"], ["h2h", "Head to head"], ["records", "Records"], ["players", "Players"]];
+const DB_TABS = [["seasons", "Seasons"], ["teams", "Teams"], ["h2h", "Head to head"], ["records", "Records"], ["players", "Players"], ["history", "History"]];
 const DB_POST = 1, DB_OT = 2, DB_NEUTRAL = 4;
 const dbIsLeague = lg => !["tennis", "greats"].includes(lg);
 const dbSoccer = lg => lg === "epl";
@@ -8427,6 +8431,9 @@ async function dbLoad(){
     if ((lg === "tennis" || (dbIsLeague(lg) && DB.tab === "players")) && !DB.P) DB.P = await dbGet("players.json");
     if (lg === "greats" && !DB.G) DB.G = await dbGet("greats.json");
     if (dbIsLeague(lg) && !DB.L[lg] && DB.meta.leagues[lg]) DB.L[lg] = dbPrep(await dbGet(lg + ".json"));
+    if (dbIsLeague(lg) && (DB.tab === "history" || DB.tab === "teams")) await dbLoadHist(lg, DB.tab === "history" ? (lg === "mlb" && DB.hv === "players" ? ["mlb_players"] : lg === "nfl" && DB.hv === "draft" ? ["nfl_draft"] : []) : []);
+    if (lg === "tennis" && DB.tv !== "ratings") await dbLoadHist("tennis", ["tennis"]);
+    if (lg === "greats") await dbLoadHist("greats");
   } catch (e) { DB.err = e.message || String(e); }
   if (SPORT === "db") drawDb();
 }
@@ -8526,6 +8533,7 @@ function dbTeam(D){
       <div class="dbacts"><button type="button" class="btn" data-dbh2h="${esc(team)}">Compare head to head</button>${typeof openTeamByName === "function" && D.lg !== "cbb" ? `<button type="button" class="btn" data-dbopen="${esc(team)}">Team page: schedule and roster</button>` : ""}</div></section>
     <section class="card tableCard"><h3 class="sgname">Season by season</h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Season</th><th>Team</th><th>${soccer ? "W-D-L" : "Record"}</th><th>${soccer ? "Pts" : "Pct"}</th><th>For</th><th>Against</th><th>Postseason</th></tr></thead><tbody>
       ${bySeason.slice().reverse().map(x => `<tr><td><button type="button" class="linkbtn" data-dbgo-season="${x.i}">${esc(x.s)}</button></td><td>${esc(x.name)}</td><td>${x.reg ? dbRec(x.reg, soccer) : "—"}</td><td>${x.reg ? (soccer ? x.reg.pts : dbPctTxt(x.reg.pct)) : "—"}</td><td>${x.reg ? x.reg.pf : ""}</td><td>${x.reg ? x.reg.pa : ""}</td><td>${x.post ? dbRec(x.post, soccer) : ""}</td></tr>`).join("")}</tbody></table></div></section>
+    ${dbTeamPast(D, team)}
     <section class="card tableCard"><h3 class="sgname">Latest games</h3><div class="scroll"><table class="dbgames">${recent.map(g => dbGameRow(D, g, team)).join("")}</table></div></section>
     <section class="card tableCard"><h3 class="sgname">Against every opponent</h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Opponent</th><th>Games</th><th>${soccer ? "W-D-L" : "Record"}</th><th>Pct</th><th>For</th><th>Against</th><th>Last met</th></tr></thead><tbody>
       ${vsRows.map(r => `<tr><td>${dbTeamBtn(r.opp)}</td><td>${r.w + r.l + r.t}</td><td><button type="button" class="linkbtn" data-dbvs="${esc(r.opp)}">${dbRec(r, soccer)}</button></td><td>${dbPctTxt(dbPct(r.w, r.l, r.t))}</td><td>${r.pf}</td><td>${r.pa}</td><td>${esc(dbDay(r.last))}</td></tr>`).join("")}</tbody></table></div></section>`;
@@ -8616,6 +8624,136 @@ function dbGreats(){
     <section class="card tableCard" id="dbMoments"><h3 class="sgname">The greatest moments</h3><div class="scroll"><table class="rank dbt"><thead><tr><th>#</th><th>Moment</th><th>Year</th><th>Sport</th><th>Who</th></tr></thead><tbody>
       ${moments.map(m => `<tr><td>${m[0]}</td><td><b>${esc(m[1])}</b></td><td>${esc(m[3])}</td><td>${esc(LGN[m[2]] || m[2])}</td><td>${esc(m[4])}</td></tr>`).join("")}</tbody></table></div></section>`;
 }
+/* ---- Database history: champions for every league, and each league's long record (data/db_history, tools/db_history.py) ---- */
+const DB_HFILE = { mlb: "mlb", nba: "nba", nfl: "nfl", epl: "epl" };
+const DB_HVIEWS = { mlb: [["champs", "Champions"], ["leaders", "Leaders"], ["players", "Players"], ["awards", "Awards"], ["hof", "Hall of Fame"], ["fran", "Franchises"]],
+  nfl: [["champs", "Super Bowls"], ["leaders", "Leaders"], ["players", "Players"], ["draft", "Draft"], ["fran", "Franchises"]],
+  nba: [["champs", "Champions"], ["fran", "Franchises"]], epl: [["champs", "Champions"], ["alltime", "All-time table"], ["tables", "Past seasons"]],
+  nhl: [["champs", "Stanley Cup"]], cfb: [["champs", "National champions"]], cbb: [["champs", "National champions"]] };
+const DB_TROPHY = { nfl: "the Super Bowl", nba: "the NBA title", mlb: "the World Series", nhl: "the Stanley Cup", epl: "the league title", cfb: "the national title", cbb: "the national title" };
+async function dbLoadHist(lg, extra){
+  if (!DB.C) DB.C = await dbGet("champions.json");
+  const f = DB_HFILE[lg]; if (f && DB.meta.history && DB.meta.history[f] && !DB.H[f]) DB.H[f] = await dbGet(`h_${f}.json`);
+  for (const x of extra || []) if (DB.meta.history && DB.meta.history[x] && !DB.H[x]) DB.H[x] = await dbGet(`h_${x}.json`);
+}
+// a historical name ("Celtics", an old franchise name) against a team in our files
+const dbSameTeam = (D, hist, team) => { if (!hist || !team) return false; const a = tkey(hist), b = tkey(team); return a === b || b.endsWith(" " + a) || a.endsWith(" " + b); };
+function dbChampTable(lg){
+  const L = (DB.C || {})[lg] || []; if (!L.length) return `<p class="sub">No champions on record yet.</p>`;
+  const count = new Map(); for (const r of L) { const k = (r[4] || r[1]).replace(/ \(vacated\)$/, ""); count.set(k, (count.get(k) || 0) + 1); }
+  const most = [...count].sort((a, b) => b[1] - a[1]).slice(0, 12);
+  return `<section class="card tableCard"><h3 class="sgname">Most titles <small>${esc(L[L.length - 1][0])} to ${esc(L[0][0])}${L.some(r => r[4]) ? ", by franchise" : ""}</small></h3><div class="dbbars">${most.map(([t, n]) => `<div class="dbbarrow"><span>${esc(t)}</span><i style="width:${Math.round(n / most[0][1] * 100)}%"></i><b>${n}</b></div>`).join("")}</div></section>
+    <section class="card tableCard"><h3 class="sgname">Every champion <small>${L.length} seasons${lg === "nfl" ? ", the Super Bowl era" : ""}</small></h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Season</th><th>Champion</th><th>Runner-up</th><th>Result</th></tr></thead><tbody>
+      ${L.map(r => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2] || "")}</td><td>${esc(r[3] || "")}</td></tr>`).join("")}</tbody></table></div>
+      ${lg === "nhl" ? `<p class="sub">No Stanley Cup was played in 2004-05 (lockout). The expansion era, since 1967-68.</p>` : lg === "mlb" ? `<p class="sub">The modern World Series, since 1903. None was played in 1904 or 1994.</p>` : lg === "cbb" ? `<p class="sub">The 2020 tournament was cancelled.</p>` : ""}</section>`;
+}
+function dbLeaderBoard(L, cols, fmt){
+  const kind = DB.hk === "season" ? "season" : "career", keys = Object.keys(L[kind]), k = keys.includes(DB.hs) ? DB.hs : keys[0], rows = L[kind][k] || [];
+  return `<div class="dbbar"><div class="seg" role="group" aria-label="Span"><button type="button" data-dbhk="career" aria-pressed="${kind === "career"}">Career</button><button type="button" data-dbhk="season" aria-pressed="${kind === "season"}">One season</button></div>
+      <select class="field" data-dbhs aria-label="Stat">${keys.map(x => `<option value="${esc(x)}" ${x === k ? "selected" : ""}>${esc(cols[x] || x)}</option>`).join("")}</select></div>
+    <section class="card tableCard"><h3 class="sgname">${esc(cols[k] || k)}, ${kind === "season" ? "best seasons" : "career"}</h3><div class="scroll"><table class="rank dbt"><thead><tr><th>#</th><th>Player</th>${kind === "season" ? "<th>Season</th>" : ""}<th>${esc(cols[k] || k)}</th></tr></thead><tbody>
+      ${rows.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r[0])}</b></td>${kind === "season" ? `<td>${r[1]}</td>` : ""}<td>${esc(fmt ? fmt(r[r.length - 1], k) : r[r.length - 1].toLocaleString())}</td></tr>`).join("")}</tbody></table></div></section>`;
+}
+const DB_MLBSTAT = { HR: "Home runs", H: "Hits", RBI: "Runs batted in", R: "Runs", SB: "Stolen bases", BB: "Walks", AVG: "Batting average", W: "Wins (pitcher)", SO: "Strikeouts (pitcher)", SV: "Saves", SHO: "Shutouts", IP: "Innings pitched", ERA: "ERA" };
+const DB_NFLSTAT = { pass_yds: "Passing yards", pass_td: "Passing touchdowns", int: "Interceptions thrown", rush_yds: "Rushing yards", rush_td: "Rushing touchdowns", rec: "Receptions", rec_yds: "Receiving yards", rec_td: "Receiving touchdowns" };
+function dbFranchises(lg){
+  const H = DB.H[DB_HFILE[lg]]; if (!H) return "";
+  const F = new Map(), add = (name, w, l, t, champ, y) => { let r = F.get(name); if (!r) { r = { name, n: 0, w: 0, l: 0, t: 0, c: 0, from: y, to: y }; F.set(name, r); } r.n++; r.w += w; r.l += l; r.t += t || 0; r.c += champ ? 1 : 0; r.from = Math.min(r.from, y); r.to = Math.max(r.to, y); };
+  if (lg === "mlb") for (const s of H.teams) add(s[2], s[4], s[5], 0, s[8] & 8, s[0]);
+  if (lg === "nfl") for (const s of H.teams) add(s[1], s[2], s[3], s[4], H.superbowls.some(b => b[0] === s[0] && b[1] === s[1]), s[0]);
+  if (lg === "nba") for (const s of H.teams) if (s[1] === "NBA") add(s[3], s[4], s[5], 0, s[10] === 2, s[0] - 1);
+  const rows = [...F.values()].filter(r => r.n >= 3).sort((a, b) => b.w - a.w);
+  const span = lg === "nfl" ? `1920 to ${H.through}` : lg === "nba" ? `1946-47 to ${H.through - 1}-${String(H.through).slice(2)}` : `1871 to ${H.through}`;
+  return `<section class="card tableCard"><h3 class="sgname">Every franchise, all time <small>${span}, ${lg === "nba" ? "franchise nicknames" : "under each franchise's name today"}</small></h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Franchise</th><th>Seasons</th><th>Years</th><th>W</th><th>L</th>${lg === "nfl" ? "<th>T</th>" : ""}<th>Pct</th><th>Titles</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${r.n}</td><td>${r.from}-${String(r.to).slice(2)}</td><td>${r.w.toLocaleString()}</td><td>${r.l.toLocaleString()}</td>${lg === "nfl" ? `<td>${r.t}</td>` : ""}<td>${dbPctTxt(dbPct(r.w, r.l, r.t))}</td><td>${r.c || ""}</td></tr>`).join("")}</tbody></table></div>
+    <p class="sub">${lg === "nfl" ? "Regular-season records; titles are Super Bowls." : lg === "mlb" ? "Titles are World Series." : "Regular-season records; titles are NBA championships."}</p></section>`;
+}
+function dbMlbPlayers(){
+  const P = DB.H.mlb_players; if (!P) return `<div class="teamnote">Loading players…</div>`;
+  const q = tkey(DB.hq), hits = q.length > 1 ? P.players.filter(p => tkey(p.n).includes(q)).slice(0, 40) : [];
+  return `<input class="field" type="search" data-dbhq placeholder="Find any MLB player since 1871" value="${esc(DB.hq)}" aria-label="Find a player">
+    <p class="sub">${P.players.length.toLocaleString()} players with real careers (1,500 at-bats, 800 innings, an award or the Hall of Fame), through ${P.through}.</p>
+    ${hits.map(p => `<section class="card dbpcard"><h3>${esc(p.n)}${p.hof ? ` <span class="dbrc">Hall of Fame ${p.hof}</span>` : ""}</h3><p class="sub">${p.y[0]}-${p.y[1]} · ${esc(p.t.join(", "))}${p.as ? ` · ${p.as}× All-Star` : ""}</p>
+      ${p.b ? `<div class="dbfacts">${[["Games", p.b[0]], ["Hits", p.b[3]], ["Home runs", p.b[4]], ["RBI", p.b[5]], ["Stolen bases", p.b[6]], ["Average", String(p.b[7].toFixed(3)).replace(/^0/, "")]].map(([k, v]) => `<div class="dbfact"><small>${k}</small><b>${typeof v === "number" ? v.toLocaleString() : v}</b></div>`).join("")}</div>` : ""}
+      ${p.p ? `<div class="dbfacts">${[["Record", `${p.p[0]}-${p.p[1]}`], ["ERA", p.p[6].toFixed(2)], ["Strikeouts", p.p[4]], ["Innings", p.p[3]], ["Saves", p.p[5]]].map(([k, v]) => `<div class="dbfact"><small>${k}</small><b>${typeof v === "number" ? v.toLocaleString() : v}</b></div>`).join("")}</div>` : ""}
+      ${p.aw ? `<p class="sub">${esc(p.aw.join(" · "))}</p>` : ""}</section>`).join("") || (q.length > 1 ? `<p class="sub">No player matches.</p>` : "")}`;
+}
+function dbNflPlayers(){
+  const P = DB.H.nfl && DB.H.nfl.players; if (!P) return "";
+  const q = tkey(DB.hq), hits = q.length > 1 ? P.players.filter(p => tkey(p[0]).includes(q)).slice(0, 40) : [];
+  const f = (k, v) => `<div class="dbfact"><small>${k}</small><b>${v.toLocaleString()}</b></div>`;
+  return `<input class="field" type="search" data-dbhq placeholder="Find an NFL player since 1999" value="${esc(DB.hq)}" aria-label="Find a player">
+    <p class="sub">${P.players.length.toLocaleString()} players, regular-season totals ${1999} to ${P.through}.</p>
+    ${hits.map(p => `<section class="card dbpcard"><h3>${esc(p[0])}</h3><p class="sub">${esc(p[1] || "")} · ${p[3]}-${p[4]} · last with ${esc(p[2] || "")} · ${p[5]} games</p><div class="dbfacts">
+      ${p[8] ? f("Passing yards", p[8]) + f("Passing TDs", p[9]) + f("Interceptions", p[10]) + f("Completions", `${p[6]}/${p[7]}`) : ""}${p[12] ? f("Rushing yards", p[12]) + f("Rushing TDs", p[13]) : ""}${p[15] ? f("Receptions", p[14]) + f("Receiving yards", p[15]) + f("Receiving TDs", p[16]) : ""}</div></section>`).join("") || (q.length > 1 ? `<p class="sub">No player matches.</p>` : "")}`;
+}
+function dbDraft(){
+  const D = DB.H.nfl_draft; if (!D) return `<div class="teamnote">Loading the draft…</div>`;
+  const years = [...new Set(D.picks.map(p => p[0]))].sort((a, b) => b - a), y = years.includes(DB.dy) ? DB.dy : years[0], q = tkey(DB.hq);
+  const rows = q.length > 1 ? D.picks.filter(p => tkey(`${p[4]} ${p[3]} ${p[5]}`).includes(q)).slice(0, 300) : D.picks.filter(p => p[0] === y);
+  return `<div class="dbbar"><label>Draft <select class="field" data-dbdy>${years.map(v => `<option value="${v}" ${v === y ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+      <input class="field" type="search" data-dbhq placeholder="Or find a player, team code or position" value="${esc(DB.hq)}" aria-label="Find a pick"></div>
+    <section class="card tableCard"><h3 class="sgname">${q.length > 1 ? "Matching picks" : `The ${y} draft`} <small>${rows.length} picks</small></h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Year</th><th>Round</th><th>Pick</th><th>Team</th><th>Player</th><th>Pos</th></tr></thead><tbody>
+      ${rows.map(p => `<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td>${esc(p[3])}</td><td><b>${esc(p[4])}</b></td><td>${esc(p[5])}</td></tr>`).join("")}</tbody></table></div></section>`;
+}
+function dbEngland(view){
+  const E = DB.H.epl; if (!E) return `<div class="teamnote">Loading…</div>`;
+  if (view === "alltime") return `<section class="card tableCard"><h3 class="sgname">All-time top-flight table <small>1888-89 to ${E.through}-${String(E.through + 1).slice(2)}, three points a win throughout</small></h3><div class="scroll"><table class="rank dbt"><thead><tr><th>#</th><th>Club</th><th>Seasons</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>Pts</th></tr></thead><tbody>
+    ${E.alltime.slice(0, 80).map((r, i) => `<tr><td>${i + 1}</td><td>${dbTeamBtn(r[0])}</td><td>${r[1]}</td><td>${r[2].toLocaleString()}</td><td>${r[3].toLocaleString()}</td><td>${r[4].toLocaleString()}</td><td>${r[5].toLocaleString()}</td><td>${r[6].toLocaleString()}</td><td><b>${r[7].toLocaleString()}</b></td></tr>`).join("")}</tbody></table></div></section>`;
+  const years = Object.keys(E.tables).map(Number).sort((a, b) => b - a), y = years.includes(DB.ey) ? DB.ey : years[0], T = E.tables[y];
+  return `<div class="dbbar"><label>Season <select class="field" data-dbey>${years.map(v => `<option value="${v}" ${v === y ? "selected" : ""}>${v}-${String(v + 1).slice(2)}</option>`).join("")}</select></label></div>
+    <section class="card tableCard"><h3 class="sgname">${y}-${String(y + 1).slice(2)} top flight, final table <small>${y >= 1981 ? "three" : "two"} points a win</small></h3><div class="scroll"><table class="rank dbt"><thead><tr><th>#</th><th>Club</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>Pts</th></tr></thead><tbody>
+      ${T.map((r, i) => `<tr><td>${i + 1}</td><td>${dbTeamBtn(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td><b>${r[6]}</b></td></tr>`).join("")}</tbody></table></div></section>`;
+}
+function dbHistory(D){
+  const lg = D.lg, views = DB_HVIEWS[lg] || [["champs", "Champions"]], v = views.some(x => x[0] === DB.hv) ? DB.hv : "champs";
+  const seg = views.length > 1 ? `<div class="seg dbseg" role="group" aria-label="History">${views.map(([k, l]) => `<button type="button" data-dbhv="${k}" aria-pressed="${k === v}">${l}</button>`).join("")}</div>` : "";
+  if (!DB.C) return seg + `<div class="teamnote">Loading…</div>`;
+  const H = DB.H[DB_HFILE[lg]];
+  let body = "";
+  if (v === "champs") body = dbChampTable(lg);
+  else if (v === "fran") body = dbFranchises(lg);
+  else if (v === "leaders" && lg === "mlb" && H) body = dbLeaderBoard(H.leaders, DB_MLBSTAT, (x, k) => k === "AVG" ? String(x.toFixed(3)).replace(/^0/, "") : k === "ERA" ? x.toFixed(2) : x.toLocaleString()) + `<p class="sub">Through ${H.through}. Career average needs 3,000 at-bats and career ERA 1,500 innings; a season's average needs 502 plate appearances and its ERA 162 innings.</p>`;
+  else if (v === "leaders" && lg === "nfl" && H && H.players) body = dbLeaderBoard(H.players.leaders, DB_NFLSTAT) + `<p class="sub">Regular seasons, 1999 to ${H.players.through}.</p>`;
+  else if (v === "players") body = lg === "mlb" ? dbMlbPlayers() : dbNflPlayers();
+  else if (v === "draft") body = dbDraft();
+  else if (v === "awards" && H) { const A = H.awards, kinds = [...new Set(A.map(a => a[1]))], k = kinds.includes(DB.ak) ? DB.ak : "MVP";
+    body = `<div class="seg dbseg" role="group" aria-label="Award">${kinds.map(x => `<button type="button" data-dbak="${esc(x)}" aria-pressed="${x === k}">${esc(x)}</button>`).join("")}</div>
+      <section class="card tableCard"><h3 class="sgname">${esc(k)} <small>through ${H.through}</small></h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Year</th><th>League</th><th>Player</th></tr></thead><tbody>${A.filter(a => a[1] === k).map(a => `<tr><td>${a[0]}</td><td>${esc(a[2])}</td><td><b>${esc(a[3])}</b></td></tr>`).join("")}</tbody></table></div></section>`; }
+  else if (v === "hof" && H) body = `<section class="card tableCard"><h3 class="sgname">The Hall of Fame <small>${H.hof.length} players inducted, through ${H.through}</small></h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Inducted</th><th>Player</th><th>First franchise</th></tr></thead><tbody>${H.hof.map(h => `<tr><td>${h[0]}</td><td><b>${esc(h[1])}</b></td><td>${esc(h[2])}</td></tr>`).join("")}</tbody></table></div></section>`;
+  else if ((v === "alltime" || v === "tables") && lg === "epl") body = dbEngland(v);
+  else body = `<div class="teamnote">Loading…</div>`;
+  return seg + body;
+}
+// a team page's earlier seasons, from the history files
+function dbTeamPast(D, team){
+  const lg = D.lg, H = DB.H[DB_HFILE[lg]]; if (!H) return "";
+  let rows = [], head = "", note = "";
+  if (lg === "mlb") { rows = H.teams.filter(s => s[2] === team).sort((a, b) => b[0] - a[0]).map(s => [s[0], s[3], `${s[4]}-${s[5]}`, `${s[6]}${["th", "st", "nd", "rd"][s[6] % 10 > 3 || [11, 12, 13].includes(s[6] % 100) ? 0 : s[6] % 10]} in the ${s[1]}${s[7] ? " " + ({ E: "East", C: "Central", W: "West" }[s[7]] || s[7]) : ""}`, [s[8] & 8 ? "Won the World Series" : s[8] & 4 ? "Won the pennant" : s[8] & 1 ? "Won the division" : s[8] & 2 ? "Wild card" : ""].join("")]); head = "Season|Team|Record|Finish|"; note = `Through ${H.through}, from the Lahman database.`; }
+  if (lg === "nfl") { rows = H.teams.filter(s => s[1] === team && s[0] < (D.years[0] || 1999)).sort((a, b) => b[0] - a[0]).map(s => [s[0], "", `${s[2]}-${s[3]}${s[4] ? "-" + s[4] : ""}`, `${s[5]}-${s[6]} points`, [s[7] || s[8] ? `Playoffs ${s[7]}-${s[8]}` : "", H.superbowls.some(b => b[0] === s[0] && b[1] === team) ? "Won the Super Bowl" : ""].filter(Boolean).join(" · ")]); head = "Season||Record|Points|Postseason"; note = "Before 1999, under the franchise's name today."; }
+  if (lg === "nba") { rows = H.teams.filter(s => dbSameTeam(D, s[3], team)).sort((a, b) => b[0] - a[0]).map(s => [`${s[0] - 1}-${String(s[0]).slice(2)}`, `${s[2]} (${s[1]})`, `${s[4]}-${s[5]}`, `${s[6]}-${s[7]} per game`, s[10] === 2 ? "Won the title" : s[10] === 1 ? "Lost in the Finals" : s[8] + s[9] ? `Playoffs ${s[8]}-${s[9]}` : ""]); head = "Season|Team|Record|Points|Postseason"; note = `1946-47 to ${H.through - 1}-${String(H.through).slice(2)}.`; }
+  if (lg === "epl") { const P = H.positions[Object.keys(H.positions).find(c => dbSameTeam(D, c, team))] || []; rows = P.slice().sort((a, b) => b[0] - a[0]).map(p => [`${p[0]}-${String(p[0] + 1).slice(2)}`, "", `Tier ${p[1]}`, `${p[2]}${["th", "st", "nd", "rd"][p[2] % 10 > 3 || [11, 12, 13].includes(p[2] % 100) ? 0 : p[2] % 10]}`, p[1] === 1 && p[2] === 1 ? "Champions" : ""]); head = "Season||Division|Finish|"; note = `Every season in the English league since 1888, through ${H.through}-${String(H.through + 1).slice(2)}.`; }
+  if (!rows.length) return "";
+  const cols = head.split("|");
+  return `<section class="card tableCard"><h3 class="sgname">Earlier seasons <small>${rows.length} seasons</small></h3><div class="scroll"><table class="rank dbt"><thead><tr>${cols.map(c => c ? `<th>${c}</th>` : "").join("")}</tr></thead><tbody>
+    ${rows.map(r => `<tr>${r.map((x, i) => cols[i] ? `<td>${i === 0 ? `<b>${esc(x)}</b>` : esc(x)}</td>` : "").join("")}</tr>`).join("")}</tbody></table></div><p class="sub">${note}</p></section>`;
+}
+function dbTennisHist(){
+  const T = DB.H.tennis; if (!T) return `<div class="teamnote">Loading…</div>`;
+  const X = T[DB.tour];
+  if (DB.tv === "slams") { const most = new Map(); for (const s of X.slams) most.set(s[2], (most.get(s[2]) || 0) + 1); const top = [...most].sort((a, b) => b[1] - a[1]).slice(0, 15);
+    return `<section class="card tableCard"><h3 class="sgname">Most Grand Slam titles <small>the Open era, since 1968</small></h3><div class="dbbars">${top.map(([n, c]) => `<div class="dbbarrow"><span>${esc(n)}</span><i style="width:${Math.round(c / top[0][1] * 100)}%"></i><b>${c}</b></div>`).join("")}</div></section>
+      <section class="card tableCard"><h3 class="sgname">Every Grand Slam final <small>${X.slams.length} finals, through ${T.through}</small></h3><div class="scroll"><table class="rank dbt"><thead><tr><th>Year</th><th>Event</th><th>Champion</th><th>Runner-up</th><th>Score</th></tr></thead><tbody>
+        ${X.slams.map(s => `<tr><td>${s[0]}</td><td>${esc(s[1])}</td><td><b>${esc(s[2])}</b></td><td>${esc(s[3])}</td><td>${esc(s[4])}</td></tr>`).join("")}</tbody></table></div></section>`; }
+  return `<section class="card tableCard"><h3 class="sgname">Most tour titles <small>since 1968, through ${T.through}</small></h3><div class="scroll"><table class="rank dbt"><thead><tr><th>#</th><th>Player</th><th>Titles</th><th>Grand Slams</th><th>Finals</th><th>Years</th></tr></thead><tbody>
+    ${X.titles.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r[0])}</b></td><td>${r[1]}</td><td>${r[2] || ""}</td><td>${r[3]}</td><td>${r[4]}-${String(r[5]).slice(2)}</td></tr>`).join("")}</tbody></table></div><p class="sub">Every tour-level final in the match records; counts can differ slightly from the tours' official lists.</p></section>`;
+}
+function dbChampsAll(){
+  if (!DB.C) return `<div class="teamnote">Loading…</div>`;
+  const L = [["nfl", "NFL", "Super Bowl"], ["nba", "NBA", "NBA Finals"], ["mlb", "MLB", "World Series"], ["nhl", "NHL", "Stanley Cup"], ["epl", "English football", "League champions"], ["cfb", "College football", "National champions"], ["cbb", "College basketball", "National champions"]];
+  return `<section class="card tableCard"><h3 class="sgname">The latest champions</h3><div class="scroll"><table class="rank dbt"><thead><tr><th>League</th><th>Season</th><th>Champion</th><th>Runner-up</th><th></th></tr></thead><tbody>
+    ${L.map(([k, n, what]) => { const r = (DB.C[k] || [])[0]; return r ? `<tr><td>${esc(n)} <small class="muted">${esc(what)}</small></td><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2] || "")}</td><td><button type="button" class="linkbtn" data-dbgochamps="${k}">Every year</button></td></tr>` : ""; }).join("")}</tbody></table></div></section>`;
+}
 function drawDb(){
   const el = $("#dbView"); if (!el) return;
   const lg = DB.lg, D = DB.L[lg], meta = DB.meta, league = dbIsLeague(lg);
@@ -8627,9 +8765,9 @@ function drawDb(){
   let body;
   if (DB.err) body = `<div class="teamnote"><b>Couldn't open the database</b>${esc(DB.err)}<button type="button" class="btn" data-dbretry>Try again</button></div>`;
   else if (!meta || (league && !D) || (lg === "tennis" && !DB.P) || (lg === "greats" && !DB.G) || (league && DB.tab === "players" && !DB.P)) body = `<div class="teamnote">${typeof cosmoLoad === "function" ? cosmoLoad("Opening the database…") : "Opening the database…"}</div>`;
-  else if (lg === "tennis") body = dbTennis();
-  else if (lg === "greats") body = dbGreats();
-  else body = ({ seasons: dbSeasons, teams: dbTeam, h2h: dbH2h, records: dbRecordsTab, players: dbPlayers }[DB.tab] || dbSeasons)(D);
+  else if (lg === "tennis") body = `<div class="seg dbseg" role="group" aria-label="Tennis">${[["ratings", "Ratings"], ["slams", "Grand Slams"], ["titles", "Titles"]].map(([k, l]) => `<button type="button" data-dbtv="${k}" aria-pressed="${DB.tv === k}">${l}</button>`).join("")}</div>` + (DB.tv === "ratings" ? dbTennis() : dbTennisHist());
+  else if (lg === "greats") body = dbChampsAll() + dbGreats();
+  else body = ({ seasons: dbSeasons, teams: dbTeam, h2h: dbH2h, records: dbRecordsTab, players: dbPlayers, history: dbHistory }[DB.tab] || dbSeasons)(D);
   el.innerHTML = head + chips + tabs + `<div class="dbbody">${body}</div>`;
 }
 function dbGo(patch){ Object.assign(DB, patch); lsSet("db-lg", DB.lg); lsSet("db-tab", DB.tab); drawDb(); dbLoad(); }
@@ -8637,10 +8775,15 @@ function dbGo(patch){ Object.assign(DB, patch); lsSet("db-lg", DB.lg); lsSet("db
 document.addEventListener("click", e => { const b = e.target.closest("[data-team2db]"); if (!b) return; const [lg, name] = b.dataset.team2db.split("|");
   const d = $("#teamDlg"); if (d && d.open) d.close(); setSport("db"); dbGo({ lg, tab: "teams", team: name }); });
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-dblg],[data-dbtab],[data-dbteam],[data-dbh2h],[data-dbvs],[data-dbgo-season],[data-dbmore],[data-dbpg],[data-dbsort],[data-dbtour],[data-dbgs],[data-dbretry],[data-dbopen],[data-go2db]"); if (!t) return;
+  const t = e.target.closest("[data-dbhv],[data-dbhk],[data-dbak],[data-dbtv],[data-dbgochamps],[data-dblg],[data-dbtab],[data-dbteam],[data-dbh2h],[data-dbvs],[data-dbgo-season],[data-dbmore],[data-dbpg],[data-dbsort],[data-dbtour],[data-dbgs],[data-dbretry],[data-dbopen],[data-go2db]"); if (!t) return;
   const d = t.dataset;
   if (d.go2db){ setSport("db"); dbGo({ lg: "greats", gsport: "all" }); setTimeout(() => { const m = $("#dbMoments"); if (m) m.scrollIntoView({ behavior: "smooth" }); }, 400); return; }
   if (!t.closest("#dbView")) return;
+  if (d.dbhv) return dbGo({ hv: d.dbhv, hq: "" });
+  if (d.dbhk) return dbGo({ hk: d.dbhk });
+  if (d.dbak) return dbGo({ ak: d.dbak });
+  if (d.dbtv) return dbGo({ tv: d.dbtv });
+  if (d.dbgochamps) return dbGo({ lg: d.dbgochamps, tab: "history", hv: "champs", season: null, team: null });
   if (d.dblg) return dbGo({ lg: d.dblg, season: null, team: null, a: null, b: null, sq: "", pq: "", psort: null, show: 100 });
   if (d.dbtab) return dbGo({ tab: d.dbtab, psort: null });
   if (d.dbteam) { window.scrollTo({ top: 0, behavior: "smooth" }); return dbGo({ tab: "teams", team: d.dbteam }); }
@@ -8658,6 +8801,9 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   const t = e.target; if (!t.closest || !t.closest("#dbView")) return;
   if (t.matches("[data-dbseason]")) return dbGo({ season: +t.value, sq: "", show: 100 });
+  if (t.matches("[data-dbhs]")) return dbGo({ hs: t.value });
+  if (t.matches("[data-dbdy]")) return dbGo({ dy: +t.value, hq: "" });
+  if (t.matches("[data-dbey]")) return dbGo({ ey: +t.value });
   if (t.matches("[data-dbpick]")) { const D = DB.L[DB.lg], v = D && D.franchises.find(x => x.toLowerCase() === t.value.trim().toLowerCase()); if (v) dbGo({ [t.dataset.dbpick]: v }); }
 });
 document.addEventListener("input", e => {
@@ -8665,6 +8811,7 @@ document.addEventListener("input", e => {
   const keep = sel => { const v = t.value, pos = t.selectionStart; drawDb(); const n = $(sel); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} } return v; };
   if (t.matches("[data-dbsq]")) { DB.sq = t.value; clearTimeout(DB.qt); DB.qt = setTimeout(() => keep("[data-dbsq]"), 200); }
   if (t.matches("[data-dbpq]")) { DB.pq = t.value; clearTimeout(DB.qt); DB.qt = setTimeout(() => keep("[data-dbpq]"), 200); }
+  if (t.matches("[data-dbhq]")) { DB.hq = t.value; clearTimeout(DB.qt); DB.qt = setTimeout(() => keep("[data-dbhq]"), 250); }
   if (t.matches("[data-dbpick]")) { const D = DB.L[DB.lg], v = D && D.franchises.find(x => x.toLowerCase() === t.value.trim().toLowerCase()); if (v) dbGo({ [t.dataset.dbpick]: v }); }
 });
 /* ---------- app shell: navigation, sheets, help, settings, tour, sharing ---------- */

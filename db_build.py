@@ -21,8 +21,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "docs", "db")
 NAMES = {"nfl": "NFL", "nba": "NBA", "mlb": "MLB", "nhl": "NHL", "epl": "Premier League", "cfb": "College Football", "cbb": "College Basketball"}
 SPLIT = {"nba", "nhl", "epl", "cbb"}                      # seasons that cross the new year: "2025-26"
-REGULAR = {"nba": 82, "nhl": 82, "mlb": 162}               # games a team plays before the postseason
+REGULAR = {"nba": 82}                                      # NBA files include the playoffs: a team's games past 82 are postseason
 POST, OT, NEUTRAL = 1, 2, 4                                # game flags
+RENAMED = {"mlb": {"Cleveland Indians": "Cleveland Guardians", "Oakland Athletics": "Athletics"}, "nhl": {"Utah Hockey Club": "Utah Mammoth"}}
 
 # historical NFL names for the codes nflverse uses; relocated teams keep one franchise (its current name)
 from sports_engine import NFL_NAMES
@@ -73,7 +74,7 @@ class League:
         self.games.append(row)
 
     def mark_postseason(self):
-        """NBA, NHL and MLB files don't mark the postseason: a team's games past its regular-season count are."""
+        """The NBA files don't mark the playoffs: a team's games past its regular-season count are (MLB and NHL files have none)."""
         n = REGULAR.get(self.lg)
         if not n: return
         self.games.sort(key=lambda g: (g[0], g[1]))
@@ -114,6 +115,8 @@ def load_history(lg):
             if lg == "mlb": L.add(y, r["date"], r["home"], r["away"], num(r["hs"]), num(r["as"]), f, r.get("hsp_name") or None, r.get("asp_name") or None)
             else: L.add(y, r["date"], r["home"], r["away"], num(r["hs"]), num(r["as"]), f)
     L.mark_postseason()
+    for old, new in RENAMED.get(lg, {}).items():
+        if old in L.tix: L.franchise[old] = new
     return L
 
 
@@ -174,6 +177,86 @@ def greats():
     return {"legends": legends, "moments": moments}
 
 
+# ---- history: data/db_history (tools/db_history.py) plus champions from our own game files
+HIST = os.path.join(HERE, "data", "db_history")
+
+
+def hist(name):
+    try: return json.load(open(os.path.join(HIST, name), encoding="utf-8"))
+    except Exception: return None
+
+
+def derived_champions(d):
+    """The last postseason game of each season we have decides it (NFL, NBA, college); a finished Premier League season's
+    table does for the EPL. Returns {season start year: [champion, runner-up, score]}."""
+    out, lg = {}, d["lg"]
+    if lg == "epl":
+        for si, y in enumerate(d["years"]):
+            gs = [g for g in d["g"] if g[0] == si]
+            if len(gs) < 380: continue
+            T = {}
+            for g in gs:
+                for t, us, them in ((g[2], g[4], g[5]), (g[3], g[5], g[4])):
+                    x = T.setdefault(t, [0, 0, 0]); x[0] += 3 if us > them else 1 if us == them else 0; x[1] += us; x[2] += them
+            top = sorted(T.items(), key=lambda kv: (-kv[1][0], -(kv[1][1] - kv[1][2]), -kv[1][1]))
+            out[y] = [d["teams"][top[0][0]], d["teams"][top[1][0]], f"{top[0][1][0]} pts"]
+        return out
+    # only leagues whose files hold the postseason, and only once the final has been played (it falls in these months)
+    FINAL = {"nfl": (1, 2), "nba": (5, 6, 7), "cfb": (1,), "cbb": (4,)}
+    if lg not in FINAL: return out
+    last = {}
+    for g in d["g"]:
+        if g[6] & POST: last[g[0]] = g
+    for si, g in last.items():
+        if int(str(g[1])[4:6]) not in FINAL[lg]: continue
+        w, l = (g[2], g[3]) if g[4] > g[5] else (g[3], g[2])
+        res = f"{max(g[4], g[5])}-{min(g[4], g[5])}"
+        if lg == "nba":                                       # a best-of-seven: the champion won four games against the runner-up
+            series = [x for x in d["g"] if x[0] == si and x[6] & POST and {x[2], x[3]} == {w, l}]
+            wins = sum(1 for x in series if (x[2] == w) == (x[4] > x[5])); lost = len(series) - wins
+            if wins != 4: continue
+            res = f"4-{lost}"
+        out[d["years"][si]] = [d["canon"](d["teams"][w]), d["canon"](d["teams"][l]), res]
+    return out
+
+
+def champions(built):
+    """Every league's champions, newest first: [season label, champion, runner-up, result]."""
+    st = hist("champions_static.json") or {}
+    C = {}
+    def put(lg, y, champ, ru, res="", fr=""):
+        C.setdefault(lg, {})[y] = [champ, ru, res] + ([fr] if fr and fr != champ else [])
+    m = hist("mlb.json")
+    for y, w, l, r, *fr in (m or {}).get("ws", []):
+        if y >= 1903: put("mlb", y, w, l, r, fr[0] if fr else "")           # the modern World Series
+    for y, w, l in st.get("mlb", []): put("mlb", y, w, l)
+    n_ = hist("nba.json")
+    for y, lg, a, af, b, bf in (n_ or {}).get("champions", []):
+        if lg == "NBA": put("nba", y - 1, af, bf)
+    for y, w, l in st.get("nba", []): put("nba", y - 1, w, l)
+    f = hist("nfl.json")
+    for y, w, l, r in (f or {}).get("superbowls", []): put("nfl", y, w, l, r)
+    e = hist("england.json")
+    for y, w, l in (e or {}).get("champions", []): put("epl", y, w, l)
+    for y, w, l in st.get("nhl", []): put("nhl", y - 1, w, l)
+    # college names written short ("Florida") take the full name our game files use ("Florida Gators")
+    NOT = {"State", "Tech", "A&M", "Southern", "Central", "Christian", "St.", "International", "Atlantic", "Gulf", "Valley", "Baptist", "Wesleyan"}
+    def full(lg, short):
+        d = built.get(lg); tag = " (vacated)" if short.endswith(" (vacated)") else ""; base = short.replace(" (vacated)", "")
+        base = {"Connecticut": "UConn"}.get(base, base)
+        if not d: return short
+        c = sorted((t for t in d["teams"] if t.startswith(base + " ") and t[len(base) + 1:].split()[0] not in NOT and not t[len(base) + 1:].startswith("(")), key=len)
+        return (c[0] if c else base) + tag
+    for y, w, l in st.get("cfb", []): put("cfb", y, full("cfb", w), full("cfb", l))
+    for y, w, l in st.get("cbb", []): put("cbb", y - 1, full("cbb", w), full("cbb", l))
+    for lg, d in built.items():
+        for y, (w, l, r) in derived_champions(d).items():
+            if lg == "epl" and y in C.get("epl", {}): continue
+            put(lg, y, w, l, r)
+    split = lambda lg, y: f"{y}-{str(y + 1)[2:]}" if lg in SPLIT else str(y)
+    return {lg: [[split(lg, y), *v] for y, v in sorted(x.items(), reverse=True)] for lg, x in C.items()}
+
+
 def write(name, obj):
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f: json.dump(obj, f, separators=(",", ":"), ensure_ascii=False)
@@ -184,6 +267,7 @@ def main(nfl_csv=None):
     old = {}
     try: old = json.load(open(os.path.join(OUT, "meta.json"))).get("leagues", {})
     except Exception: pass
+    built = {}
     for lg in NAMES:
         if lg == "nfl":
             path = nfl_csv or os.path.join(HERE, "data", "sports", "nfl.csv")
@@ -195,10 +279,21 @@ def main(nfl_csv=None):
             continue
         d = L.dump({"roster": R.get(lg, [])})
         write(f"{lg}.json", d)
+        built[lg] = dict(d, canon=lambda n, F=d.get("franchise") or {}: F.get(n, n))
         meta["leagues"][lg] = {"name": NAMES[lg], "seasons": d["seasons"], "since": d["seasons"][0], "teams": len(d["teams"]), "games": len(d["g"]), "players": len(d["roster"])}
         print(f"db: {lg}: {len(d['g']):,} games, {len(d['teams'])} teams, {d['seasons'][0]} to {d['seasons'][-1]}, {len(d['roster'])} players")
     write("players.json", players())
     write("greats.json", greats())
+    # history: champions for every league, and each league's long record (loaded when its History tab opens)
+    meta["history"] = {}
+    for name, files in {"mlb": ["mlb.json"], "mlb_players": ["mlb_players.json"], "nba": ["nba.json"], "nfl": ["nfl.json", "nfl_players.json"],
+                        "nfl_draft": ["nfl_draft.json"], "epl": ["england.json"], "tennis": ["tennis.json"]}.items():
+        parts = [hist(f) for f in files]
+        if not all(parts): continue
+        obj = parts[0] if len(parts) == 1 else {**parts[0], "players": parts[1]}
+        write(f"h_{name}.json", obj)
+        meta["history"][name] = obj.get("through") or True
+    write("champions.json", champions(built))
     write("meta.json", meta)
 
 
