@@ -3,7 +3,7 @@ name: Baseline
 on:
   push:
     branches: [main]
-    paths: ["baseline*.zip", ".github/workflows/baseline.yml", "template.html", "build_site.py", "engine.py", "sports_engine.py", "team_models.py", "team_history.py", "season_sim.py", "updater.py", "team_colors.json", "requirements.txt", "alerts/*.js", "alerts/*.sh", "alerts/wrangler.toml", "alerts/package.json", "db_build.py", "custom_domain.txt", "app/apple_team_id.txt", "pages/**"]
+    paths: ["baseline*.zip", ".github/workflows/baseline.yml", "template.html", "build_site.py", "engine.py", "sports_engine.py", "team_models.py", "team_history.py", "season_sim.py", "updater.py", "team_colors.json", "requirements.txt", "alerts/*.js", "alerts/*.sh", "alerts/wrangler.toml", "alerts/package.json", "db_build.py", "tools/db_history.py", "data/db_history/**", "custom_domain.txt", "app/apple_team_id.txt", "pages/**"]
   schedule:
     - cron: "*/5 * * * *"    # live: a backup copy of the scores on the site itself (plus tennis when there is no alerts service)
     - cron: "15 7 * * *"     # nightly: new results, rankings, ratings, model
@@ -100,8 +100,10 @@ jobs:
         run: node alerts/allstars.mjs || echo "Kept the previous players"
       - name: Update every team's roster
         run: node alerts/rosters.mjs || echo "Kept the previous rosters"
-      - name: Rebuild the Database (every game, team and player we keep)
-        run: python db_build.py data/sports/nfl.csv || echo "Kept the previous database"
+      - name: Rebuild the Database (every game, team and player we keep, plus this year's tennis finals)
+        run: |
+          python tools/db_history.py --tennis-current || echo "Kept the previous tennis history"
+          python db_build.py data/sports/nfl.csv || echo "Kept the previous database"
       - name: Keep a copy of the model's track record
         run: |
           U=$(python3 -c "import json;print(json.load(open('site_config.json')).get('alerts_url',''))" 2>/dev/null || true)

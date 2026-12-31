@@ -48,4 +48,24 @@ for lg in meta["leagues"]:
 g = json.load(open(os.path.join(D.OUT, "greats.json")))
 check("DB5 the all-time 200 and the greatest moments are there", len(g["legends"]) == 200 and len(g["moments"]) >= 30 and g["legends"][0][1] == "Michael Jordan", (len(g["legends"]), len(g["moments"])))
 
+# DB6 history: champions every league, checked against seasons everyone knows
+C = json.load(open(os.path.join(D.OUT, "champions.json")))
+champ = lambda lg, season: next((r[1] for r in C.get(lg, []) if r[0] == season), None)
+known = [("nfl", "2023", "Kansas City Chiefs"), ("nfl", "1985", "Chicago Bears"), ("nba", "2015-16", "Cleveland Cavaliers"), ("nba", "1997-98", "Bulls"),
+         ("nba", "2022-23", "Denver Nuggets"), ("mlb", "2016", "Chicago Cubs"), ("mlb", "1927", "New York Yankees"), ("nhl", "2018-19", "St. Louis Blues"),
+         ("epl", "1888-89", "Preston North End"), ("epl", "2015-16", "Leicester City"), ("cbb", "2023-24", "UConn Huskies"), ("cfb", "2022", "Georgia Bulldogs")]
+for lg, season, want in known: check(f"DB6 {lg} {season}: {want}", champ(lg, season) == want, champ(lg, season))
+nfl_titles = {}
+for r in C["nfl"]: nfl_titles[r[1]] = nfl_titles.get(r[1], 0) + 1
+check("DB6 every Super Bowl since the 1966 season is there", len(C["nfl"]) >= 59 and nfl_titles.get("New England Patriots") == 6, (len(C["nfl"]), nfl_titles.get("New England Patriots")))
+mlb_f = {}
+for r in C["mlb"]: k = r[4] if len(r) > 4 else r[1]; mlb_f[k] = mlb_f.get(k, 0) + 1
+check("DB6 World Series titles count by franchise (Yankees 27, Giants 8)", mlb_f.get("New York Yankees") == 27 and mlb_f.get("San Francisco Giants") == 8, mlb_f)
+T = json.load(open(os.path.join(D.OUT, "h_tennis.json")))
+slams = {}
+for s_ in T["atp"]["slams"]: slams[s_[2]] = slams.get(s_[2], 0) + 1
+check("DB6 Grand Slams: Djokovic 24, Nadal 22, Federer 20", (slams.get("Novak Djokovic"), slams.get("Rafael Nadal"), slams.get("Roger Federer")) == (24, 22, 20), slams)
+M = json.load(open(os.path.join(D.OUT, "h_mlb.json")))
+check("DB6 MLB career leaders: Bonds 762 HR, Rose 4,256 hits", M["leaders"]["career"]["HR"][0] == ["Barry Bonds", 762] and M["leaders"]["career"]["H"][0] == ["Pete Rose", 4256], M["leaders"]["career"]["HR"][0])
+
 print(f"\n{fails} failed" if fails else "\nall passed"); sys.exit(1 if fails else 0)

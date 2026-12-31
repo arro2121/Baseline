@@ -13,6 +13,12 @@ It installs on iPhone, Android, Windows and Mac, updates itself every night, and
   top 300 tennis players by Elo and the all-time top 200 players and greatest moments. `db_build.py` rebuilds it every
   night into `docs/db/` (one file per league, loaded when it's opened) from every game in `data/history`, nflverse's NFL
   games since 1999, the player and roster files and the tennis ratings; the app works out the tables in the browser.
+  Its **History** comes from `tools/db_history.py` (run now and then; the nightly job refreshes this year's tennis), which
+  writes compact files to `data/db_history/` from public datasets on GitHub: the Lahman baseball database (MLB 1871-2021:
+  team seasons, the World Series, careers, leaders, awards, the Hall of Fame), FiveThirtyEight's NBA (1946-2015) and NFL
+  (1920-2020) game files, nflverse's player stats (1999 on) and draft picks, engsoccerdata's English league results (1888 on)
+  and Jeff Sackmann's tennis matches (1968 on). Champions those don't cover (the Stanley Cup, a few recent NBA and MLB
+  seasons, older college champions) are written out in the script; the rest come from the nightly game files.
 * **Picks:** a **Daily 3** of the day's closest calls with a streak, a shareable result grid and friend challenge
   links (no account needed), plus your running record against the Cosmo model.
 * **Comets:** articles and takes from you to everyone who uses the app, with a reader, share links, a teaser on
